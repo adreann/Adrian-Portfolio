@@ -1,0 +1,5797 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adrian | 2026 Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Muhammad Aqiff Adrian, a Software Engineer in Selangor, Malaysia, building web, desktop and Android apps with PHP, JavaScript, MySQL, C# and Kotlin."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Inter+Tight:wght@800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+
+    <style>
+      /* ================================
+         TOKENS
+         --u is the single scale unit (1vw on desktop). Every type size,
+         spacing and gap is written as calc(var(--u) * N), so one value
+         rescales the whole page on tablet and mobile. Only vw is used.
+      ================================ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --u: 1vw;
+        --left: 4vw;
+        --top: 5.5vw;
+
+        --fs-hero: 9.8vw;
+        --fs-name: 5vw;
+        --fs-svc: 7.6vw;
+        --fs-cta: 7.2vw;
+        --btn: calc(var(--u) * 3.2);
+        --hair: calc(var(--u) * 0.08);
+        --round: 99vw;
+
+        /* Palette: Oxblood & Sage */
+        --bg: #e5e8de; /* sage stone */
+        --surface: #f3f5ee; /* cards */
+        --bg-soft: #5e7366; /* deep sage: stage fill, secondary labels */
+        --ink: #1f2622; /* green-black */
+        --line: #c9cfc2;
+        --accent: #c62a1f; /* fire red: action, focus, highlight */
+        --accent-soft: #dcc3c3; /* dusty rose tint */
+        --font-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+        --font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+        --muted: #5d675f;
+        --ink-deep: #131915;
+      }
+
+      @media (max-width: 1024px) {
+        :root {
+          --u: 1.25vw;
+        }
+      }
+
+      @media (max-width: 768px) {
+        :root {
+          --u: 3vw;
+          --left: 6vw;
+          --top: 10vw;
+          --fs-hero: 13.5vw;
+          --fs-name: 12vw;
+          --fs-svc: 13vw;
+          --fs-cta: 13.5vw;
+          --btn: 11vw;
+        }
+      }
+
+      ::selection {
+        background: var(--accent-soft);
+        color: var(--ink-deep);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--bg-soft);
+        outline-offset: 3px;
+      }
+
+      html {
+        scrollbar-color: var(--accent) var(--bg);
+      }
+
+      /* ================================
+         BASE
+      ================================ */
+      html,
+      body {
+        overflow-x: clip;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        font-family: var(--font-mono);
+        font-size: calc(var(--u) * 1.4);
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-family: var(--font-display);
+        font-size: var(--fs-hero);
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: calc(var(--fs-hero) * -0.053);
+        color: var(--ink-deep);
+      }
+
+      /* ================================
+         HERO
+         Top bar -> headline + name -> image + intro
+      ================================ */
+      .hero-section {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--u) * 3.5);
+        padding: var(--top) var(--left) calc(var(--u) * 6);
+      }
+
+      .hero-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: calc(var(--u) * 1.6);
+        border-bottom: var(--hair) solid var(--line);
+      }
+
+      .job-status {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--u) * 0.7);
+        padding: calc(var(--u) * 0.6) calc(var(--u) * 1.5);
+        border: var(--hair) solid var(--line);
+        border-radius: var(--round);
+        font-size: calc(var(--u) * 1.1);
+        line-height: 1;
+        letter-spacing: calc(var(--u) * 0.13);
+        white-space: nowrap;
+        transition:
+          background 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .job-status:hover {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      .job-status::before {
+        content: "";
+        width: calc(var(--u) * 0.6);
+        height: calc(var(--u) * 0.6);
+        border-radius: var(--round);
+        background: var(--accent);
+      }
+
+      .hero-origin {
+        font-size: calc(var(--u) * 1.1);
+        letter-spacing: calc(var(--u) * 0.13);
+        color: var(--muted);
+      }
+
+      .hero-main {
+        display: grid;
+        grid-template-columns: 60vw 30vw;
+        justify-content: space-between;
+        align-items: stretch;
+      }
+
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: calc(var(--u) * 3);
+      }
+
+      .hero-details {
+        display: flex;
+        align-items: flex-start;
+        gap: calc(var(--u) * 3.5);
+        padding-top: calc(var(--u) * 2.5);
+        border-top: var(--hair) solid var(--line);
+      }
+
+      .hero-name {
+        flex: none;
+      }
+
+      .hero-name h2 {
+        font-family: var(--font-display);
+        font-size: var(--fs-name);
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: calc(var(--fs-name) * -0.053);
+        color: var(--accent);
+      }
+
+      .hero-name p {
+        margin-top: calc(var(--u) * 1.2);
+        font-size: calc(var(--u) * 1.1);
+        letter-spacing: calc(var(--u) * 0.13);
+        color: var(--muted);
+      }
+
+      .hero-visual figcaption {
+        margin-top: calc(var(--u) * 1.2);
+        font-size: calc(var(--u) * 1.1);
+        letter-spacing: calc(var(--u) * 0.13);
+        color: var(--muted);
+      }
+
+      .hero-info {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: calc(var(--u) * 2);
+        min-width: 0;
+      }
+
+      .hero-decs {
+        max-width: 46ch;
+        font-size: calc(var(--u) * 1.3);
+        line-height: 1.7;
+        text-transform: none;
+      }
+
+      .sub-title {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--u) * 0.7);
+      }
+
+      .sub-title p,
+      .hero-chip {
+        padding: calc(var(--u) * 0.55) calc(var(--u) * 1.1);
+        border: var(--hair) solid var(--line);
+        border-radius: var(--round);
+        background: rgba(31, 38, 34, 0.04);
+        font-size: calc(var(--u) * 0.8);
+        letter-spacing: calc(var(--u) * 0.1);
+        color: var(--ink);
+        white-space: nowrap;
+        transition:
+          background 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .sub-title p:hover {
+        background: rgba(31, 38, 34, 0.09);
+        transform: translateY(calc(var(--u) * -0.14));
+      }
+
+      /* ================================
+         HERO VISUAL
+         Developer composition: editor, preview card, stack chips, diagram.
+         --s scales the whole stage (1vw on desktop and tablet, wider on mobile)
+      ================================ */
+      .hero-visual {
+        --s: 1vw;
+        margin: 0;
+      }
+
+      .hero-stage {
+        /* Everything inside the stage scales with --s, so text never
+           outgrows the boxes when --u changes on tablet. */
+        --u: var(--s);
+        position: relative;
+        width: calc(var(--s) * 30);
+        height: calc(var(--s) * 33);
+        overflow: hidden;
+        background-color: color-mix(in srgb, var(--bg-soft) 62%, var(--bg));
+        background-image: radial-gradient(
+          circle,
+          rgba(31, 38, 34, 0.18) calc(var(--s) * 0.07),
+          transparent calc(var(--s) * 0.09)
+        );
+        background-size: calc(var(--s) * 1.5) calc(var(--s) * 1.5);
+        border: var(--hair) solid var(--line);
+      }
+
+      .hv-layer {
+        position: absolute;
+        inset: 0;
+      }
+
+      .hv-glow {
+        position: absolute;
+        top: calc(var(--s) * -4);
+        left: calc(var(--s) * 5);
+        width: calc(var(--s) * 22);
+        height: calc(var(--s) * 22);
+        border-radius: var(--round);
+        background: radial-gradient(
+          circle,
+          rgba(220, 195, 195, 0.95),
+          rgba(220, 195, 195, 0) 68%
+        );
+      }
+
+      .hv-ring {
+        position: absolute;
+        top: calc(var(--s) * 5);
+        left: calc(var(--s) * -2);
+        width: calc(var(--s) * 26);
+        height: calc(var(--s) * 26);
+        border: calc(var(--s) * 0.1) dashed var(--accent-soft);
+        border-radius: var(--round);
+      }
+
+      .hv-shape {
+        position: absolute;
+      }
+
+      .hv-shape--square {
+        top: calc(var(--s) * 29.2);
+        left: calc(var(--s) * 26.2);
+        width: calc(var(--s) * 1.5);
+        height: calc(var(--s) * 1.5);
+        border: calc(var(--s) * 0.12) solid var(--accent);
+        transform: rotate(45deg);
+      }
+
+      .hv-shape--dot {
+        top: calc(var(--s) * 17);
+        left: calc(var(--s) * 1.2);
+        width: calc(var(--s) * 1.4);
+        height: calc(var(--s) * 1.4);
+        border-radius: var(--round);
+        background: var(--accent-soft);
+      }
+
+      .hv-lines {
+        position: absolute;
+        inset: 0;
+        width: calc(var(--s) * 30);
+        height: calc(var(--s) * 33);
+        overflow: visible;
+      }
+
+      .hv-path {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 0.12;
+        stroke-dasharray: 1;
+        opacity: 0.7;
+      }
+
+      .hv-node {
+        fill: var(--accent);
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .hv-editor {
+        position: absolute;
+        top: calc(var(--s) * 2.5);
+        left: calc(var(--s) * 2.5);
+        width: calc(var(--s) * 25);
+        background: var(--ink);
+        color: var(--bg);
+        text-transform: none;
+        box-shadow: 0 calc(var(--s) * 1.2) calc(var(--s) * 3)
+          rgba(31, 38, 34, 0.28);
+      }
+
+      .hv-bar {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--s) * 0.6);
+        padding: calc(var(--s) * 0.9) calc(var(--s) * 1.2);
+        border-bottom: var(--hair) solid rgba(255, 255, 255, 0.12);
+      }
+
+      .hv-dot {
+        width: calc(var(--s) * 0.7);
+        height: calc(var(--s) * 0.7);
+        border-radius: var(--round);
+        background: var(--f-text, #cdd3c8);
+      }
+
+      .hv-dot:nth-child(1) {
+        background: var(--accent);
+      }
+
+      .hv-dot:nth-child(2) {
+        background: var(--accent-soft);
+      }
+
+      .hv-tab {
+        margin-left: auto;
+        font-size: calc(var(--u) * 0.75);
+        letter-spacing: calc(var(--u) * 0.08);
+        color: #cdd3c8;
+      }
+
+      .hv-code {
+        padding: calc(var(--s) * 1.4) calc(var(--s) * 1.5);
+        font-family: var(--font-mono);
+        font-size: calc(var(--u) * 0.9);
+        line-height: 1.6;
+      }
+
+      .hv-line {
+        display: block;
+        white-space: nowrap;
+        transition: background 0.2s ease;
+      }
+
+      .hv-line:hover {
+        background: rgba(220, 195, 195, 0.12);
+      }
+
+      .hv-line:has(.p) {
+        padding-left: 2ch;
+      }
+
+      .hv-line--gap {
+        margin-top: calc(var(--s) * 0.8);
+      }
+
+      .hv-code .k {
+        color: #e3a1b0;
+      }
+
+      .hv-code .s {
+        color: var(--accent-soft);
+      }
+
+      .hv-code .p {
+        color: #cdd3c8;
+      }
+
+      .hv-cursor {
+        display: inline-block;
+        width: calc(var(--u) * 0.5);
+        height: calc(var(--u) * 1.1);
+        margin-left: calc(var(--u) * 0.2);
+        background: var(--accent-soft);
+        vertical-align: text-bottom;
+      }
+
+      .hv-preview {
+        position: absolute;
+        top: calc(var(--s) * 20.5);
+        left: calc(var(--s) * 2.5);
+        width: calc(var(--s) * 12);
+        background: var(--surface);
+        border: var(--hair) solid var(--line);
+        color: var(--ink);
+        box-shadow: 0 calc(var(--s) * 1.2) calc(var(--s) * 3)
+          rgba(31, 38, 34, 0.22);
+      }
+
+      .hv-pbar {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--s) * 0.4);
+        padding: calc(var(--s) * 0.7) calc(var(--s) * 0.9);
+        border-bottom: var(--hair) solid var(--line);
+      }
+
+      .hv-pbar i {
+        width: calc(var(--s) * 0.4);
+        height: calc(var(--s) * 0.4);
+        border-radius: var(--round);
+        background: var(--line);
+      }
+
+      .hv-pbar b {
+        flex: 1;
+        height: calc(var(--s) * 0.7);
+        margin-left: calc(var(--s) * 0.5);
+        border-radius: var(--round);
+        background: rgba(31, 38, 34, 0.08);
+      }
+
+      .hv-pbody {
+        padding: calc(var(--s) * 1);
+      }
+
+      .hv-hello {
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 1.7);
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: calc(var(--u) * -0.1);
+      }
+
+      .hv-hello span {
+        display: block;
+        color: var(--accent);
+      }
+
+      .hv-skel {
+        display: block;
+        width: 70%;
+        height: calc(var(--s) * 0.5);
+        margin-top: calc(var(--s) * 0.7);
+        border-radius: var(--round);
+        background: rgba(31, 38, 34, 0.1);
+      }
+
+      .hv-btn {
+        display: inline-block;
+        margin-top: calc(var(--s) * 0.9);
+        padding: calc(var(--s) * 0.5) calc(var(--s) * 1.2);
+        border-radius: var(--round);
+        background: var(--accent);
+        color: var(--surface);
+        font-size: calc(var(--u) * 0.7);
+        letter-spacing: calc(var(--u) * 0.1);
+        box-shadow: 0 0 calc(var(--s) * 1.6) rgba(198, 42, 31, 0.45);
+      }
+
+      .hv-chips {
+        position: absolute;
+        top: calc(var(--s) * 20.5);
+        left: calc(var(--s) * 17);
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--s) * 0.5);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .hero-chip {
+        display: flex;
+        width: max-content;
+        height: calc(var(--s) * 2.1);
+        align-items: center;
+        background: var(--bg);
+        text-transform: none;
+        cursor: default;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .hero-chip::before {
+        content: "";
+        width: calc(var(--s) * 0.5);
+        height: calc(var(--s) * 0.5);
+        margin-right: calc(var(--u) * 0.6);
+        border-radius: var(--round);
+        background: var(--accent);
+      }
+
+      .hero-chip:hover {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      /* ================================
+         HERO REVEAL + MARQUEE
+      ================================ */
+      .line {
+        display: block;
+        overflow: hidden;
+        padding-bottom: calc(var(--line-size) * 0.12);
+        margin-bottom: calc(var(--line-size) * -0.12);
+      }
+
+      .line-inner {
+        display: block;
+        will-change: transform;
+      }
+
+      .hero-title {
+        --line-size: var(--fs-hero);
+      }
+
+      .hero-name h2 {
+        --line-size: var(--fs-name);
+      }
+
+      .hero-marquee {
+        margin: 0 calc(var(--left) * -1) calc(var(--u) * -6);
+        padding: calc(var(--u) * 1.4) 0;
+        overflow: hidden;
+        background: var(--accent);
+        color: var(--surface);
+      }
+
+      .marquee-track {
+        display: flex;
+        width: max-content;
+      }
+
+      .marquee-track p {
+        flex: none;
+        padding-right: calc(var(--u) * 2.5);
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 3.4);
+        font-weight: 900;
+        letter-spacing: calc(var(--u) * -0.05);
+        white-space: nowrap;
+      }
+
+      /* ================================
+         HIGHLIGHT + LEARN MORE
+      ================================ */
+      .highlight-section,
+      .learnmore-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0 15vw;
+        text-align: center;
+      }
+
+      .highlight-section {
+        min-height: 44vw;
+      }
+
+      .learnmore-section {
+        min-height: 19vw;
+      }
+
+      .highlight-section h5 {
+        max-width: 34ch;
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 3);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        text-transform: none;
+        text-wrap: balance;
+      }
+
+      .learnmore-section h2 {
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 3.4);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+      }
+
+      /* ================================
+         ABOUT
+      ================================ */
+      .about-section {
+        padding: 8vw 0 8vw 3vw;
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 10vw;
+        align-items: start;
+      }
+
+      .about-left,
+      .about-right {
+        min-width: 0;
+      }
+
+      .about-left h2 {
+        margin-bottom: 3vw;
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 2.8);
+        font-weight: 900;
+        letter-spacing: calc(var(--u) * -0.06);
+        color: var(--ink-deep);
+      }
+
+      .about-left p {
+        width: 35vw;
+        max-width: 60ch;
+        text-transform: none;
+        font-size: calc(var(--u) * 1.1);
+        line-height: 1.7;
+      }
+
+      .about-desc {
+        display: flex;
+        flex-direction: column;
+        gap: 3vw;
+      }
+
+      .stack-row {
+        display: grid;
+        grid-template-columns: calc(var(--u) * 14) 1fr;
+        align-items: center;
+        gap: 5vw;
+      }
+
+      .stack-label {
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 2.2);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: calc(var(--u) * -0.044);
+        color: var(--bg-soft);
+      }
+
+      .stack-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--u) * 1) calc(var(--u) * 1.7);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .stack-item {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--u) * 0.55);
+        font-size: calc(var(--u) * 1);
+        font-weight: bold;
+        letter-spacing: calc(var(--u) * 0.05);
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .stack-item img {
+        width: calc(var(--u) * 1.7);
+        height: calc(var(--u) * 1.7);
+        object-fit: contain;
+      }
+
+      /* ================================
+         DEV BACKGROUND
+         Blueprint grid + node network (canvas) + editor gutter and status bar
+      ================================ */
+      .dev-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        width: 100vw;
+        height: var(--screen-h, 56vw);
+        overflow: hidden;
+        pointer-events: none;
+        background-image:
+          linear-gradient(
+            90deg,
+            rgba(31, 38, 34, 0.08) 0.07vw,
+            transparent 0.07vw
+          ),
+          linear-gradient(rgba(31, 38, 34, 0.08) 0.07vw, transparent 0.07vw),
+          linear-gradient(
+            90deg,
+            rgba(31, 38, 34, 0.04) 0.07vw,
+            transparent 0.07vw
+          ),
+          linear-gradient(rgba(31, 38, 34, 0.04) 0.07vw, transparent 0.07vw);
+        background-size:
+          20vw 20vw,
+          20vw 20vw,
+          4vw 4vw,
+          4vw 4vw;
+      }
+
+      .dev-bg__canvas {
+        display: block;
+        width: 100vw;
+        height: var(--screen-h, 56vw);
+      }
+
+      .dev-gutter {
+        position: fixed;
+        top: 0;
+        left: calc(var(--u) * 0.6);
+        z-index: 0;
+        height: var(--screen-h, 56vw);
+        overflow: hidden;
+        pointer-events: none;
+        font-size: calc(var(--u) * 0.7);
+        line-height: 2.4;
+        color: rgba(31, 38, 34, 0.3);
+        white-space: pre;
+      }
+
+      .dev-status {
+        position: fixed;
+        bottom: calc(var(--u) * 1.2);
+        left: calc(var(--u) * 1.6);
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        gap: calc(var(--u) * 1.1);
+        padding: calc(var(--u) * 0.5) calc(var(--u) * 1.2);
+        border-radius: var(--round);
+        background: var(--ink);
+        color: var(--bg);
+        font-size: calc(var(--u) * 0.75);
+        letter-spacing: calc(var(--u) * 0.06);
+        text-transform: none;
+        pointer-events: none;
+      }
+
+      .dev-status b {
+        color: var(--accent-soft);
+        font-weight: 400;
+      }
+
+      /* ================================
+         SERVICES
+         Sticky stacked cards, each with its own visual treatment
+         --s scales the visual stage (design size: 40 x 28 units)
+      ================================ */
+      .services-section {
+        padding: 8vw var(--left) 6vw;
+      }
+
+      .services-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: calc(var(--u) * 3);
+        margin-bottom: 5vw;
+      }
+
+      .services-title {
+        --line-size: var(--fs-svc);
+        font-family: var(--font-display);
+        font-size: var(--fs-svc);
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: calc(var(--fs-svc) * -0.053);
+        color: var(--ink-deep);
+      }
+
+      .services-title em {
+        font-style: normal;
+        color: var(--accent);
+      }
+
+      .services-lead {
+        width: 24vw;
+        padding-bottom: calc(var(--u) * 0.8);
+        font-size: calc(var(--u) * 1.15);
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      .service {
+        --i: 0;
+        --svc-bg: var(--surface);
+        --svc-ink: var(--ink);
+        position: sticky;
+        top: calc(var(--u) * (5 + var(--i) * 1.3));
+        display: grid;
+        grid-template-columns: 40vw 1fr;
+        min-height: 30vw;
+        margin-bottom: 3vw;
+        overflow: hidden;
+        border: var(--hair) solid var(--line);
+        background: var(--svc-bg);
+        color: var(--svc-ink);
+      }
+
+      .service--backend {
+        --svc-bg: var(--ink);
+        --svc-ink: var(--bg);
+      }
+
+      .service--database {
+        --svc-bg: var(--accent-soft);
+      }
+
+      .service--cyber {
+        --svc-bg: var(--bg);
+        border-style: dashed;
+        border-color: var(--accent);
+      }
+
+      .svc-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: calc(var(--u) * 2.6);
+      }
+
+      .svc-index {
+        font-size: calc(var(--u) * 0.9);
+        letter-spacing: calc(var(--u) * 0.13);
+        opacity: 0.6;
+      }
+
+      .svc-title {
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 4.2);
+        font-weight: 900;
+        line-height: 0.92;
+        letter-spacing: calc(var(--u) * -0.2);
+      }
+
+      .svc-title small {
+        display: block;
+        margin-top: calc(var(--u) * 0.6);
+        font-family: var(--font-mono);
+        font-size: calc(var(--u) * 1);
+        font-weight: 400;
+        letter-spacing: calc(var(--u) * 0.13);
+        color: var(--accent);
+      }
+
+      .svc-text {
+        max-width: calc(var(--u) * 27);
+        margin-top: calc(var(--u) * 1.6);
+        font-size: calc(var(--u) * 1.15);
+        line-height: 1.7;
+        text-transform: none;
+      }
+
+      .svc-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--u) * 0.6);
+        margin: calc(var(--u) * 1.4) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .svc-tags li {
+        padding: calc(var(--u) * 0.45) calc(var(--u) * 1);
+        border: var(--hair) solid currentColor;
+        border-radius: var(--round);
+        font-size: calc(var(--u) * 0.8);
+        letter-spacing: calc(var(--u) * 0.08);
+        text-transform: none;
+        opacity: 0.85;
+      }
+
+      .svc-visual {
+        --s: 1vw;
+        position: relative;
+        display: grid;
+        place-items: center;
+        border-left: var(--hair) solid
+          color-mix(in srgb, currentColor 18%, transparent);
+        overflow: hidden;
+        background-image: radial-gradient(
+          circle,
+          color-mix(in srgb, currentColor 22%, transparent)
+            calc(var(--s) * 0.07),
+          transparent calc(var(--s) * 0.09)
+        );
+        background-size: calc(var(--s) * 1.6) calc(var(--s) * 1.6);
+      }
+
+      .svc-stage {
+        position: relative;
+        width: calc(var(--s) * 40);
+        height: calc(var(--s) * 28);
+        font-size: calc(var(--s) * 1.05);
+        text-transform: none;
+      }
+
+      .svc-stage .abs {
+        position: absolute;
+        left: calc(var(--s) * var(--x, 0));
+        top: calc(var(--s) * var(--y, 0));
+      }
+
+      .svc-stage .sz {
+        width: calc(var(--s) * var(--w));
+        height: calc(var(--s) * var(--h));
+      }
+
+      .svc-stage .wd {
+        width: calc(var(--s) * var(--w));
+      }
+
+      .service {
+        transition: border-color 0.3s ease;
+      }
+
+      .service:hover {
+        border-color: var(--accent);
+      }
+
+      .svc-card {
+        border: var(--hair) solid
+          color-mix(in srgb, currentColor 25%, transparent);
+        background: color-mix(in srgb, var(--svc-bg) 88%, white);
+        box-shadow: 0 calc(var(--s) * 0.8) calc(var(--s) * 2.4)
+          rgba(31, 38, 34, 0.16);
+      }
+
+      /* Front-end: browser, palette, cursor */
+      .fx-bar {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--s) * 0.5);
+        height: calc(var(--s) * 2.4);
+        padding: 0 calc(var(--s) * 1);
+        border-bottom: var(--hair) solid var(--line);
+      }
+
+      .fx-bar i {
+        width: calc(var(--s) * 0.6);
+        height: calc(var(--s) * 0.6);
+        border-radius: var(--round);
+        background: var(--accent-soft);
+      }
+
+      .fx-bar b {
+        flex: 1;
+        height: calc(var(--s) * 0.9);
+        margin-left: calc(var(--s) * 0.8);
+        border-radius: var(--round);
+        background: rgba(31, 38, 34, 0.07);
+      }
+
+      .fx-line {
+        display: block;
+        height: calc(var(--s) * 1.5);
+        margin-top: calc(var(--s) * 0.8);
+        background: var(--ink);
+      }
+
+      .fx-line--soft {
+        height: calc(var(--s) * 0.6);
+        background: rgba(31, 38, 34, 0.14);
+      }
+
+      .fx-btn {
+        display: inline-block;
+        margin-top: calc(var(--s) * 1.3);
+        padding: calc(var(--s) * 0.6) calc(var(--s) * 1.6);
+        border-radius: var(--round);
+        background: var(--accent);
+        color: var(--surface);
+        font-size: calc(var(--s) * 0.9);
+      }
+
+      .fx-tiles {
+        display: flex;
+        gap: calc(var(--s) * 0.8);
+        margin-top: calc(var(--s) * 1.4);
+      }
+
+      .fx-tiles span {
+        flex: 1;
+        height: calc(var(--s) * 4.6);
+        background: var(--accent-soft);
+      }
+
+      .fx-tiles span:nth-child(2) {
+        background: rgba(31, 38, 34, 0.1);
+      }
+
+      .fx-swatch {
+        display: block;
+        width: calc(var(--s) * 2.4);
+        height: calc(var(--s) * 2.4);
+        margin-bottom: calc(var(--s) * 0.9);
+        border-radius: var(--round);
+        border: var(--hair) solid var(--line);
+      }
+
+      .fx-cursor {
+        width: calc(var(--s) * 2.6);
+        height: calc(var(--s) * 2.6);
+      }
+
+      .fx-ripple {
+        width: calc(var(--s) * 2.4);
+        height: calc(var(--s) * 2.4);
+        border: calc(var(--s) * 0.15) solid var(--accent);
+        border-radius: var(--round);
+      }
+
+      /* Back-end: terminal and request flow */
+      .bx-term {
+        background: #161c19;
+        color: var(--bg);
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+
+      .bx-term .fx-bar {
+        border-bottom-color: rgba(255, 255, 255, 0.12);
+      }
+
+      .bx-lines {
+        padding: calc(var(--s) * 1.4) calc(var(--s) * 1.6);
+        line-height: 2.1;
+      }
+
+      .bx-lines > span {
+        display: block;
+        white-space: pre;
+      }
+
+      .bx-lines b {
+        font-weight: 400;
+      }
+
+      .bx-flow {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .bx-lines .ok {
+        color: var(--accent-soft);
+      }
+
+      .bx-lines .m {
+        color: #e3a1b0;
+      }
+
+      .bx-node {
+        position: relative;
+        z-index: 1;
+        padding: calc(var(--s) * 0.8) calc(var(--s) * 1.8);
+        border: var(--hair) solid var(--accent-soft);
+        border-radius: var(--round);
+        background: var(--ink);
+        color: var(--accent-soft);
+        font-size: calc(var(--s) * 0.9);
+      }
+
+      .bx-link {
+        stroke: var(--accent-soft);
+        stroke-width: 0.12;
+        stroke-dasharray: 0.5 0.4;
+        fill: none;
+      }
+
+      .bx-packet {
+        position: absolute;
+        top: calc(var(--s) * 3.6);
+        left: calc(50% - var(--s) * 0.45);
+        width: calc(var(--s) * 0.9);
+        height: calc(var(--s) * 0.9);
+        border-radius: var(--round);
+        background: var(--accent);
+        box-shadow: 0 0 calc(var(--s) * 1.2) var(--accent);
+      }
+
+      /* Database: related tables */
+      .db-table {
+        width: calc(var(--s) * 12);
+        padding-bottom: calc(var(--s) * 0.5);
+      }
+
+      .db-table h4 {
+        padding: calc(var(--s) * 0.7) calc(var(--s) * 1);
+        background: var(--ink);
+        color: var(--accent-soft);
+        font-size: calc(var(--s) * 0.9);
+        font-weight: 400;
+        letter-spacing: calc(var(--s) * 0.08);
+      }
+
+      .db-table p {
+        display: flex;
+        justify-content: space-between;
+        padding: calc(var(--s) * 0.35) calc(var(--s) * 1);
+        font-size: calc(var(--s) * 0.85);
+      }
+
+      .db-table p span {
+        opacity: 0.5;
+      }
+
+      .db-rel {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 0.14;
+      }
+
+      /* Cybersecurity: locked shield, scan line, soon badge */
+      .service--cyber .svc-visual {
+        background-image: repeating-linear-gradient(
+          135deg,
+          rgba(198, 42, 31, 0.1) 0,
+          rgba(198, 42, 31, 0.1) calc(var(--s) * 0.18),
+          transparent calc(var(--s) * 0.18),
+          transparent calc(var(--s) * 1.2)
+        );
+      }
+
+      .cy-shield {
+        width: calc(var(--s) * 15);
+        height: calc(var(--s) * 18);
+        overflow: visible;
+      }
+
+      .cy-shield path {
+        fill: rgba(198, 42, 31, 0.07);
+        stroke: var(--accent);
+        stroke-width: 0.5;
+        stroke-dasharray: 2 1.4;
+      }
+
+      .cy-lock {
+        fill: var(--accent);
+      }
+
+      .cy-shield .cy-shackle {
+        fill: none;
+        stroke-dasharray: none;
+        stroke-width: 1;
+      }
+
+      .cy-scan {
+        width: calc(var(--s) * 15);
+        height: calc(var(--s) * 0.2);
+        background: var(--accent);
+        box-shadow: 0 0 calc(var(--s) * 1.4) var(--accent);
+      }
+
+      .cy-badge {
+        padding: calc(var(--s) * 0.6) calc(var(--s) * 1.6);
+        border: var(--hair) dashed var(--accent);
+        border-radius: var(--round);
+        background: var(--bg);
+        color: var(--accent);
+        font-size: calc(var(--s) * 1);
+        letter-spacing: calc(var(--s) * 0.2);
+      }
+
+      /* ================================
+         PROJECTS
+         3D card wall: the centre card is the active project and carries its
+         description, stack and links; side cards angle in toward it.
+         Sizes are multiples of --u, set per slot in the script.
+      ================================ */
+      .project-section {
+        position: relative;
+        isolation: isolate;
+        padding: 8vw var(--left);
+      }
+
+      .project-title h2 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 900;
+        font-size: 16vw;
+        line-height: 0.85;
+        letter-spacing: -0.32vw;
+        color: var(--accent-soft);
+        white-space: nowrap;
+        z-index: -1;
+      }
+
+      .pslider {
+        position: relative;
+        margin: calc(var(--u) * -4) calc(var(--left) * -1) 0;
+        perspective: calc(var(--u) * 80);
+        user-select: none;
+        touch-action: pan-y;
+        cursor: grab;
+      }
+
+      .pslider.is-dragging {
+        cursor: grabbing;
+      }
+
+      .pslider__track {
+        position: relative;
+        height: 100%;
+        transform-style: preserve-3d;
+      }
+
+      .pcard {
+        --pv-bg: var(--surface);
+        --pv-ink: var(--ink);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        overflow: hidden;
+        border: var(--hair) solid
+          color-mix(in srgb, var(--pv-ink) 18%, transparent);
+        background: var(--pv-bg);
+        color: var(--pv-ink);
+        text-transform: none;
+        cursor: pointer;
+        transition:
+          width 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+          height 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+          clip-path 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.4s ease,
+          box-shadow 0.4s ease;
+      }
+
+      .pcard--ink {
+        --pv-bg: var(--ink);
+        --pv-ink: var(--surface);
+      }
+
+      .pcard--rose {
+        --pv-bg: var(--accent-soft);
+      }
+
+      .pcard.is-active {
+        cursor: default;
+        box-shadow: inset 0 0 0 calc(var(--u) * 0.15) var(--accent);
+      }
+
+      .pcard:not(.is-active):hover {
+        filter: brightness(1.04);
+      }
+
+      .pcard:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -4px;
+      }
+
+      .pcard.is-peek .pcard__face {
+        opacity: 0;
+      }
+
+      .pcard__face {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--u) * 1);
+        min-width: calc(var(--u) * 8);
+        padding: calc(var(--u) * 1.4);
+        transition: opacity 0.3s ease;
+      }
+
+      .pcard.is-active .pcard__face {
+        padding: calc(var(--u) * 1.8);
+      }
+
+      .pv-chrome {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--u) * 0.45);
+        flex: none;
+        min-height: calc(var(--u) * 1.4);
+      }
+
+      .pv-chrome i {
+        width: calc(var(--u) * 0.55);
+        height: calc(var(--u) * 0.55);
+        border-radius: var(--round);
+        background: currentColor;
+        opacity: 0.35;
+      }
+
+      .pv-chrome b {
+        margin-left: auto;
+        overflow: hidden;
+        font-family: var(--font-mono);
+        font-size: calc(var(--u) * 0.75);
+        font-weight: 400;
+        letter-spacing: calc(var(--u) * 0.05);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        opacity: 0.6;
+      }
+
+      .pv-rows {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: calc(var(--u) * 0.6);
+        order: 2;
+        overflow: hidden;
+      }
+
+      .pv-row {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--u) * 0.6);
+        padding: calc(var(--u) * 0.6) calc(var(--u) * 0.7);
+        background: color-mix(in srgb, currentColor 8%, transparent);
+        font-size: calc(var(--u) * 0.8);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .pv-row::before {
+        content: "";
+        flex: none;
+        width: calc(var(--u) * 0.5);
+        height: calc(var(--u) * 0.5);
+        background: var(--accent);
+      }
+
+      .pcard--ink .pv-row::before {
+        background: var(--accent-soft);
+      }
+
+      .pv-head {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--u) * 0.7);
+        order: 3;
+      }
+
+      .pv-meta {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--u) * 0.7);
+        font-size: calc(var(--u) * 0.75);
+        letter-spacing: calc(var(--u) * 0.1);
+        text-transform: uppercase;
+      }
+
+      .pv-index {
+        opacity: 0.6;
+      }
+
+      .pv-cat {
+        padding: calc(var(--u) * 0.3) calc(var(--u) * 0.8);
+        border: var(--hair) solid currentColor;
+        border-radius: var(--round);
+        white-space: nowrap;
+      }
+
+      .pv-title {
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 1.3);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        text-wrap: balance;
+      }
+
+      .pv-title .full,
+      .pcard.is-active .pv-title .short {
+        display: none;
+      }
+
+      .pcard.is-active .pv-title .full {
+        display: inline;
+      }
+
+      .pv-detail {
+        display: none;
+        flex: 1;
+        flex-direction: column;
+        gap: calc(var(--u) * 1.1);
+        order: 2;
+        min-height: 0;
+      }
+
+      .pcard.is-active .pv-head {
+        order: 1;
+      }
+
+      .pcard.is-active .pv-title {
+        font-size: calc(var(--u) * 2.2);
+      }
+
+      .pcard.is-active .pv-rows {
+        display: none;
+      }
+
+      .pcard.is-active .pv-detail {
+        display: flex;
+      }
+
+      .pv-desc {
+        flex: none;
+        display: -webkit-box;
+        overflow: hidden;
+        font-size: calc(var(--u) * 0.95);
+        line-height: 1.65;
+        line-clamp: 5;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+      }
+
+      .pv-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--u) * 0.45);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .pv-tags li {
+        padding: calc(var(--u) * 0.3) calc(var(--u) * 0.8);
+        border-radius: var(--round);
+        background: color-mix(in srgb, currentColor 9%, transparent);
+        font-size: calc(var(--u) * 0.75);
+      }
+
+      .pv-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--u) * 0.7);
+        margin-top: auto;
+      }
+
+      .pv-link {
+        padding: calc(var(--u) * 0.65) calc(var(--u) * 1.3);
+        border: var(--hair) solid currentColor;
+        border-radius: var(--round);
+        background: transparent;
+        color: inherit;
+        font-family: var(--font-mono);
+        font-size: calc(var(--u) * 0.75);
+        letter-spacing: calc(var(--u) * 0.1);
+        text-decoration: none;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease,
+          border-color 0.25s ease;
+      }
+
+      .pv-link:hover {
+        background: var(--pv-ink);
+        color: var(--pv-bg);
+      }
+
+      .pv-link--solid {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--surface);
+      }
+
+      .pv-link--icon {
+        display: inline-grid;
+        place-items: center;
+        width: calc(var(--u) * 2.5);
+        padding: 0;
+        font-size: calc(var(--u) * 1.05);
+      }
+
+      .pv-link--solid:hover {
+        border-color: var(--pv-ink);
+      }
+
+      /* Cover photo, framed inside the card's window */
+      .pv-cover {
+        flex: none;
+        overflow: hidden;
+        height: 24%;
+        background: color-mix(in srgb, var(--pv-ink) 10%, var(--pv-bg));
+      }
+
+      .pv-cover img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .pcard.is-active .pv-cover {
+        height: 28%;
+      }
+
+      .pcard.is-active:hover .pv-cover img {
+        transform: scale(1.04);
+      }
+
+      .pcard.is-active .pv-title {
+        font-size: calc(var(--u) * 1.9);
+      }
+
+      .pcard.is-active .pv-desc {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+      }
+
+      .pslider__nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--u) * 2);
+        margin-top: calc(var(--u) * 2);
+      }
+
+      .pslider__status {
+        display: flex;
+        align-items: baseline;
+        gap: calc(var(--u) * 1.2);
+        min-width: 0;
+      }
+
+      .pslider__count {
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 1.6);
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+      }
+
+      .pslider__hint {
+        font-size: calc(var(--u) * 0.85);
+        letter-spacing: calc(var(--u) * 0.1);
+        color: var(--muted);
+      }
+
+      .pnav {
+        display: flex;
+        flex: none;
+        gap: calc(var(--u) * 0.8);
+      }
+
+      .pnav button {
+        width: calc(var(--u) * 3.4);
+        height: calc(var(--u) * 3.4);
+        border: var(--hair) solid var(--ink);
+        border-radius: var(--round);
+        background: transparent;
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: calc(var(--u) * 1.2);
+        cursor: pointer;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease;
+      }
+
+      .pnav button:hover {
+        background: var(--ink);
+        color: var(--surface);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pcard {
+          transition: opacity 0.2s ease;
+        }
+      }
+
+      .pdetail {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5vw;
+        background: rgba(31, 38, 34, 0.97);
+        backdrop-filter: blur(1.2vw);
+        color: var(--bg);
+      }
+
+      .pdetail[hidden] {
+        display: none;
+      }
+
+      .pdetail__slot {
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        gap: calc(var(--u) * 1);
+        width: 48vw;
+        margin: 0;
+      }
+
+      .pd-main {
+        display: block;
+        width: 100%;
+        height: min(34vw, 70vh);
+        object-fit: contain;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .pd-thumbs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--u) * 0.6);
+      }
+
+      .pd-thumbs button {
+        width: calc(var(--u) * 6);
+        height: calc(var(--u) * 4);
+        padding: 0;
+        border: var(--hair) solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.04);
+        opacity: 0.55;
+        cursor: pointer;
+        transition:
+          opacity 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .pd-thumbs button[aria-current="true"],
+      .pd-thumbs button:hover {
+        border-color: var(--accent-soft);
+        opacity: 1;
+      }
+
+      .pd-thumbs img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+      }
+
+      .pdetail__info {
+        width: 30vw;
+        text-transform: none;
+      }
+
+      .pd-cat {
+        display: inline-block;
+        padding: calc(var(--u) * 0.45) calc(var(--u) * 1.1);
+        border: var(--hair) solid var(--accent-soft);
+        border-radius: var(--round);
+        color: var(--accent-soft);
+        font-size: calc(var(--u) * 0.85);
+        letter-spacing: calc(var(--u) * 0.12);
+        text-transform: uppercase;
+      }
+
+      .pd-title {
+        margin-top: calc(var(--u) * 1.4);
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 4);
+        font-weight: 900;
+        line-height: 0.95;
+        letter-spacing: calc(var(--u) * -0.16);
+        text-transform: uppercase;
+      }
+
+      .pd-desc {
+        margin-top: calc(var(--u) * 1.6);
+        font-size: calc(var(--u) * 1.25);
+        line-height: 1.75;
+        color: #cdd3c8;
+      }
+
+      .pd-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--u) * 0.6);
+        margin: calc(var(--u) * 1.8) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .pd-tags li {
+        padding: calc(var(--u) * 0.45) calc(var(--u) * 1.1);
+        border: var(--hair) solid rgba(255, 255, 255, 0.3);
+        border-radius: var(--round);
+        font-size: calc(var(--u) * 0.85);
+      }
+
+      .pd-links {
+        display: flex;
+        gap: calc(var(--u) * 1);
+        margin-top: calc(var(--u) * 2.2);
+      }
+
+      .pd-link {
+        padding: calc(var(--u) * 0.9) calc(var(--u) * 2);
+        border: var(--hair) solid var(--accent-soft);
+        border-radius: var(--round);
+        background: var(--accent-soft);
+        color: var(--ink);
+        font-size: calc(var(--u) * 0.9);
+        letter-spacing: calc(var(--u) * 0.12);
+        text-decoration: none;
+        text-transform: uppercase;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease;
+      }
+
+      .pd-link:hover {
+        background: transparent;
+        color: var(--accent-soft);
+      }
+
+      .pd-link--ghost {
+        background: transparent;
+        color: var(--accent-soft);
+      }
+
+      .pd-link[aria-disabled="true"] {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .pdetail__close {
+        position: absolute;
+        top: calc(var(--u) * 2.4);
+        right: calc(var(--u) * 2.4);
+        width: calc(var(--u) * 4);
+        height: calc(var(--u) * 4);
+        border: 0;
+        border-radius: var(--round);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: calc(var(--u) * 1.6);
+        cursor: pointer;
+        transition:
+          background 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .pdetail__close:hover {
+        background: var(--accent);
+        color: var(--surface);
+        transform: rotate(90deg);
+      }
+
+      .is-locked {
+        overflow: hidden;
+      }
+
+      /* ================================
+         FOOTER
+      ================================ */
+      .footer-section {
+        --footer-bg: #c62a1f; /* fire red */
+        --f-ink: #fff4ef;
+        --f-text: #fbdcd5;
+        --f-muted: #fad0c8;
+        --f-line: rgba(255, 244, 239, 0.3);
+
+        position: relative;
+        z-index: 1;
+        margin-top: calc(var(--u) * 8.9);
+        padding: calc(var(--u) * 4.4) calc(var(--u) * 2.8) calc(var(--u) * 6.7);
+        background: var(--footer-bg);
+        color: var(--f-ink);
+      }
+
+      .footer-section a:focus-visible {
+        outline: calc(var(--u) * 0.14) solid var(--f-ink);
+        outline-offset: calc(var(--u) * 0.2);
+      }
+
+      /* Bubbles */
+      .bubbles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: calc(var(--u) * 1.1);
+        background: var(--footer-bg);
+        filter: url("#blob");
+        z-index: 0;
+      }
+
+      .bubble {
+        position: absolute;
+        left: var(--position, 50vw);
+        background: var(--footer-bg);
+        border-radius: var(--round);
+        transform: translate(-50%, 100%);
+        animation:
+          bubble-size var(--time, 4s) ease-in infinite var(--delay, 0s),
+          bubble-move var(--time, 4s) ease-in infinite var(--delay, 0s);
+      }
+
+      @keyframes bubble-size {
+        0%,
+        75% {
+          width: var(--size);
+          height: var(--size);
+        }
+        100% {
+          width: 0;
+          height: 0;
+        }
+      }
+
+      @keyframes bubble-move {
+        0% {
+          bottom: calc(var(--u) * -4.4);
+        }
+        100% {
+          bottom: var(--distance);
+        }
+      }
+
+      /* Layout */
+      .footer-content {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: calc(var(--u) * 4.4);
+      }
+
+      .footer-left,
+      .footer-right {
+        min-width: 0;
+      }
+
+      .footer-left > p,
+      .drop .label {
+        font-size: calc(var(--u) * 0.77);
+        letter-spacing: calc(var(--u) * 0.14);
+        color: var(--f-text);
+      }
+
+      .footer-left > p {
+        margin-bottom: calc(var(--u) * 1.4);
+      }
+
+      .footer-left h2 {
+        font-family: var(--font-display);
+        font-size: var(--fs-cta);
+        font-weight: 900;
+        line-height: 0.95;
+        letter-spacing: calc(var(--fs-cta) * -0.035);
+        color: var(--f-ink);
+      }
+
+      .grey-font {
+        display: block;
+        color: var(--f-muted);
+      }
+
+      .footer-desc {
+        margin-top: calc(var(--u) * 3.9);
+        max-width: calc(var(--u) * 24.5);
+      }
+
+      .footer-desc p {
+        font-size: calc(var(--u) * 1.05);
+        line-height: 1.55;
+        text-transform: none;
+        color: var(--f-text);
+      }
+
+      /* Social buttons */
+      .footer-socmed {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--u) * 0.85);
+        margin-top: calc(var(--u) * 2.2);
+      }
+
+      .social-btn {
+        display: flex;
+        align-items: center;
+        width: var(--btn);
+        height: var(--btn);
+        border: var(--hair) solid var(--f-line);
+        border-radius: var(--round);
+        overflow: hidden;
+        color: var(--f-ink);
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          width 0.3s ease,
+          background 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .social-btn .icon {
+        flex: 0 0 var(--btn);
+        display: grid;
+        place-items: center;
+        height: var(--btn);
+        font-size: calc(var(--u) * 1.1);
+      }
+
+      .social-btn .label {
+        padding-right: calc(var(--u) * 1.2);
+        font-size: calc(var(--u) * 0.9);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .social-btn:hover,
+      .social-btn:focus-visible {
+        width: calc(var(--btn) * 3);
+        background: var(--f-ink);
+        color: var(--footer-bg);
+      }
+
+      .social-btn:hover .label,
+      .social-btn:focus-visible .label {
+        opacity: 1;
+      }
+
+      /* Contact */
+      .footer-right {
+        margin-top: calc(var(--u) * 3.9);
+        padding-top: calc(var(--u) * 6.1);
+        border-top: var(--hair) solid var(--f-line);
+      }
+
+      .drop .label {
+        display: block;
+        margin-bottom: calc(var(--u) * 1);
+      }
+
+      .drop .email {
+        display: block;
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 3.3);
+        font-weight: 900;
+        line-height: 0.95;
+        letter-spacing: calc(var(--u) * -0.07);
+        color: var(--f-ink);
+        text-decoration: none;
+        overflow-wrap: anywhere;
+      }
+
+      .drop .email span {
+        display: block;
+        color: var(--f-muted);
+      }
+
+      .mail-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--u) * 0.85);
+        margin-top: calc(var(--u) * 1.95);
+        padding: calc(var(--u) * 0.95) calc(var(--u) * 1.8);
+        border: var(--hair) solid var(--accent-soft);
+        border-radius: var(--round);
+        background: var(--accent-soft);
+        color: var(--ink);
+        font-size: calc(var(--u) * 0.85);
+        letter-spacing: calc(var(--u) * 0.12);
+        text-decoration: none;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease,
+          gap 0.25s ease;
+      }
+
+      .mail-btn:hover,
+      .mail-btn:focus-visible {
+        gap: calc(var(--u) * 1.2);
+        background: transparent;
+        color: var(--accent-soft);
+      }
+
+      /* ================================
+         WORD SPLIT + HOVER DETAILS
+      ================================ */
+      .word {
+        display: inline-block;
+        overflow: hidden;
+        vertical-align: top;
+        padding-bottom: calc(var(--line-size) * 0.12);
+        margin-bottom: calc(var(--line-size) * -0.12);
+      }
+
+      .word-inner {
+        display: inline-block;
+        will-change: transform;
+      }
+
+      .highlight-section h5 {
+        --line-size: calc(var(--u) * 3);
+      }
+
+      .about-left h2 {
+        --line-size: calc(var(--u) * 2.8);
+      }
+
+      .learnmore-section h2 {
+        --line-size: calc(var(--u) * 3.4);
+      }
+
+      .footer-left h2 {
+        --line-size: var(--fs-cta);
+      }
+
+      .stack-item img {
+        transition: transform 0.3s ease;
+      }
+
+      .stack-item:hover img {
+        transform: translateY(calc(var(--u) * -0.3)) scale(1.15);
+      }
+
+      /* ================================
+         GHOST CURSOR
+         Fixed full-viewport canvas, never captures the pointer
+      ================================ */
+      .ghost-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: var(--ghost-h, 56vw);
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .ghost-cursor__canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100vw;
+        height: var(--ghost-h, 56vw);
+      }
+
+      .ghost-cursor--parked {
+        visibility: hidden;
+      }
+
+      .ghost-active,
+      .ghost-active body {
+        cursor: none;
+      }
+
+      /* ================================
+         TABLET / MOBILE LAYOUT
+         (only layout changes; sizes still come from --u in vw)
+      ================================ */
+      @media (max-width: 768px) {
+        .hero-main {
+          grid-template-columns: 88vw;
+          row-gap: 10vw;
+        }
+
+        .hero-details {
+          flex-direction: column;
+          gap: 5vw;
+        }
+
+        .hero-visual {
+          --s: 2.93vw;
+        }
+
+        .hero-top {
+          gap: 2vw;
+        }
+
+        .job-status,
+        .hero-origin {
+          font-size: calc(var(--u) * 0.85);
+        }
+
+        .hero-origin {
+          text-align: end;
+        }
+
+        .dev-gutter,
+        .dev-status {
+          display: none;
+        }
+
+        .services-head {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4vw;
+        }
+
+        .services-lead {
+          width: 88vw;
+        }
+
+        .service {
+          position: relative;
+          top: auto;
+          grid-template-columns: 1fr;
+          height: auto;
+          margin-bottom: 8vw;
+        }
+
+        .svc-copy {
+          gap: 6vw;
+          padding: 6vw;
+        }
+
+        .svc-text {
+          max-width: 80vw;
+        }
+
+        .svc-visual {
+          --s: 2.2vw;
+          height: 66vw;
+          border-top: var(--hair) solid
+            color-mix(in srgb, currentColor 18%, transparent);
+          border-left: 0;
+        }
+
+        .pslider__hint {
+          display: none;
+        }
+
+        .pdetail {
+          flex-direction: column;
+          justify-content: flex-start;
+          gap: 5vw;
+          padding-top: 14vw;
+          overflow-y: auto;
+        }
+
+        .pdetail__slot {
+          width: 84vw;
+        }
+
+        .pd-main {
+          height: 60vw;
+        }
+
+        .pd-thumbs button {
+          width: 14vw;
+          height: 10vw;
+        }
+
+        .pdetail__info {
+          width: 84vw;
+          padding-bottom: 10vw;
+        }
+
+        .highlight-section,
+        .learnmore-section {
+          min-height: 0;
+          padding: 12vw var(--left);
+        }
+
+        .about-section {
+          padding: 12vw var(--left);
+        }
+
+        .about-content {
+          grid-template-columns: 1fr;
+          gap: 10vw;
+        }
+
+        .about-left p {
+          width: 88vw;
+        }
+
+        .stack-row {
+          grid-template-columns: 1fr;
+          gap: 2vw;
+        }
+
+        .footer-content {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-desc {
+          max-width: 80vw;
+        }
+
+        .footer-right {
+          margin-top: 0;
+          padding-top: 8vw;
+        }
+      }
+      /* ================================
+         DISPLAY FACE TRACKING
+         Inter Tight is already narrow, so the old Arial-era negative
+         tracking is relaxed to keep letters from colliding.
+      ================================ */
+      h1,
+      .hero-name h2,
+      .services-title,
+      .svc-title,
+      .marquee-track p,
+      .about-left h2,
+      .stack-label,
+      .project-title h2,
+      .pv-title,
+      .pd-title,
+      .footer-left h2,
+      .drop .email,
+      .hv-hello {
+        letter-spacing: -0.02em;
+      }
+
+      .highlight-section h5,
+      .learnmore-section h2 {
+        letter-spacing: -0.01em;
+      }
+
+      @media (max-width: 768px) {
+        .learnmore-section h2 {
+          font-size: calc(var(--u) * 2.4);
+          --line-size: calc(var(--u) * 2.4);
+        }
+      }
+
+      /* ================================
+         CERTIFICATIONS + RESUME
+      ================================ */
+      .certs-section {
+        padding: 8vw var(--left) 2vw;
+      }
+
+      .certs-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: calc(var(--u) * 2);
+        padding-bottom: calc(var(--u) * 1.6);
+        border-bottom: var(--hair) solid var(--line);
+      }
+
+      .certs-kicker {
+        font-size: calc(var(--u) * 0.8);
+        letter-spacing: calc(var(--u) * 0.14);
+        color: var(--muted);
+      }
+
+      .certs-title {
+        margin-top: calc(var(--u) * 0.6);
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 2.6);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .certs-title span {
+        color: var(--accent);
+      }
+
+      .certs-ledger {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: calc(var(--u) * 2.4);
+        margin-top: calc(var(--u) * 2.2);
+      }
+
+      .cgroup__head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding-bottom: calc(var(--u) * 0.8);
+        border-bottom: calc(var(--u) * 0.15) solid var(--ink);
+        font-size: calc(var(--u) * 0.8);
+        letter-spacing: calc(var(--u) * 0.12);
+        text-transform: uppercase;
+      }
+
+      .cgroup__head b {
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 1.6);
+        font-weight: 900;
+        letter-spacing: 0;
+        color: var(--accent);
+      }
+
+      .cgroup ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .crow {
+        display: grid;
+        grid-template-columns: calc(var(--u) * 5.2) minmax(0, 1fr) auto;
+        align-items: center;
+        gap: calc(var(--u) * 1.1);
+        width: 100%;
+        padding: calc(var(--u) * 0.9) calc(var(--u) * 0.6);
+        border: 0;
+        border-bottom: var(--hair) solid var(--line);
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        text-align: left;
+        text-transform: none;
+        cursor: zoom-in;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease,
+          padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .crow:hover,
+      .crow:focus-visible {
+        padding-left: calc(var(--u) * 1.1);
+        background: var(--ink);
+        color: var(--surface);
+      }
+
+      .crow:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .crow img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.42;
+        object-fit: cover;
+        object-position: top center;
+        border: var(--hair) solid var(--line);
+        background: var(--surface);
+      }
+
+      .crow__text {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--u) * 0.3);
+        min-width: 0;
+      }
+
+      .crow__name {
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 1.1);
+        font-weight: 800;
+        line-height: 1.15;
+      }
+
+      .crow__issuer {
+        font-size: calc(var(--u) * 0.7);
+        letter-spacing: calc(var(--u) * 0.06);
+        opacity: 0.65;
+      }
+
+      .crow__date {
+        font-size: calc(var(--u) * 0.75);
+        letter-spacing: calc(var(--u) * 0.08);
+        white-space: nowrap;
+        color: var(--accent);
+      }
+
+      .crow:hover .crow__date,
+      .crow:focus-visible .crow__date {
+        color: var(--accent-soft);
+      }
+
+      .cert-view {
+        width: min(80vw, 120vh);
+        max-width: none;
+        max-height: 92vh;
+        padding: calc(var(--u) * 1.4);
+        border: 0;
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .cert-view::backdrop {
+        background: rgba(31, 38, 34, 0.9);
+        backdrop-filter: blur(0.6vw);
+      }
+
+      .cert-view img {
+        display: block;
+        width: 100%;
+        max-height: 74vh;
+        object-fit: contain;
+      }
+
+      .cert-view__bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--u) * 1.5);
+        margin-top: calc(var(--u) * 1);
+        text-transform: none;
+      }
+
+      .cert-view__bar p {
+        font-size: calc(var(--u) * 0.9);
+      }
+
+      .cert-view__bar b {
+        display: block;
+        font-family: var(--font-display);
+        font-size: calc(var(--u) * 1.3);
+        font-weight: 800;
+      }
+
+      .cert-view__close {
+        flex: none;
+        width: calc(var(--u) * 3);
+        height: calc(var(--u) * 3);
+        border: var(--hair) solid var(--ink);
+        border-radius: var(--round);
+        background: transparent;
+        color: var(--ink);
+        font-size: calc(var(--u) * 1.4);
+        cursor: pointer;
+      }
+
+      .cert-view__close:hover {
+        background: var(--ink);
+        color: var(--surface);
+      }
+
+      @media (max-width: 1024px) {
+        .certs-ledger {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        .certs-section {
+          padding: 14vw var(--left) 4vw;
+        }
+
+        .certs-head {
+          align-items: start;
+          flex-direction: column;
+        }
+
+        .certs-title {
+          font-size: calc(var(--u) * 2.4);
+        }
+
+        .certs-ledger {
+          grid-template-columns: 1fr;
+          gap: calc(var(--u) * 3);
+        }
+
+        .crow {
+          grid-template-columns: calc(var(--u) * 6.5) minmax(0, 1fr) auto;
+        }
+
+        .crow__name {
+          font-size: calc(var(--u) * 1.4);
+        }
+
+        .crow__issuer,
+        .crow__date {
+          font-size: calc(var(--u) * 0.85);
+        }
+
+        .cert-view {
+          width: 94vw;
+          padding: 4vw;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =======================
+DEV BACKGROUND
+======================= -->
+    <div class="dev-bg" aria-hidden="true">
+      <canvas class="dev-bg__canvas"></canvas>
+    </div>
+    <div class="dev-gutter" aria-hidden="true">
+      <div class="dev-gutter__list"></div>
+    </div>
+    <div class="dev-status" aria-hidden="true">
+      <b>main</b><span id="devFile">hero.tsx</span><span id="devLn">Ln 1</span>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="hero-top">
+        <p class="job-status">Open for Work</p>
+        <p class="hero-origin">From Malaysia with Love</p>
+      </div>
+
+      <div class="hero-main">
+        <div class="hero-left">
+          <h1 class="hero-title">
+            <span class="line"><span class="line-inner">Software</span></span>
+            <span class="line"><span class="line-inner">Engineer</span></span>
+          </h1>
+          <div class="hero-details">
+            <div class="hero-name">
+              <h2>
+                <span class="line"><span class="line-inner">Adrian</span></span>
+              </h2>
+              <p>2026 Portfolio</p>
+            </div>
+            <div class="hero-info">
+              <p class="hero-decs">
+                Building clean, user-friendly web apps. Open to internships and
+                junior software engineer roles. Based in Selangor, Malaysia.
+              </p>
+              <div class="sub-title">
+                <p>Explore More</p>
+                <p>Build Better</p>
+                <p>Go Further</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-visual">
+          <!-- =======================
+HERO VISUAL
+======================= -->
+          <div class="hero-stage" aria-hidden="true">
+            <div class="hv-layer hv-layer--back">
+              <div class="hv-glow"></div>
+              <div class="hv-ring"></div>
+              <div class="hv-shape hv-shape--square hv-float"></div>
+            </div>
+
+            <div class="hv-layer hv-layer--mid">
+              <svg class="hv-lines" viewBox="0 0 30 33">
+                <path class="hv-path" pathLength="1" d="M16 21.55 L16 29.05" />
+                <circle class="hv-node" cx="16" cy="21.55" r="0.3" />
+                <circle class="hv-node" cx="16" cy="24.05" r="0.3" />
+                <circle class="hv-node" cx="16" cy="26.55" r="0.3" />
+                <circle class="hv-node" cx="16" cy="29.05" r="0.3" />
+              </svg>
+              <div class="hv-editor hv-float">
+                <div class="hv-bar">
+                  <span class="hv-dot"></span><span class="hv-dot"></span
+                  ><span class="hv-dot"></span>
+                  <span class="hv-tab">hero.tsx</span>
+                </div>
+                <div class="hv-code">
+                  <span class="hv-line"
+                    ><span class="k">const</span> dev = {</span
+                  >
+                  <span class="hv-line">
+                    <span class="p">name</span>:
+                    <span class="s">"Adrian"</span>,</span
+                  >
+                  <span class="hv-line">
+                    <span class="p">speciality</span>:
+                    <span class="s">"Development"</span>,</span
+                  >
+                  <span class="hv-line">
+                    <span class="p">goal</span>: [<span class="s"
+                      >"Build Better"</span
+                    >],</span
+                  >
+                  <span class="hv-line">
+                    <span class="p">openToWork</span>:
+                    <span class="k">true</span>,</span
+                  >
+                  <span class="hv-line">};</span>
+                  <span class="hv-line hv-line--gap"
+                    ><span class="k">welcome</span>(dev);<span
+                      class="hv-cursor"
+                    ></span
+                  ></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hv-layer hv-layer--front">
+              <div class="hv-preview hv-float" data-hover>
+                <div class="hv-pbar"><i></i><i></i><i></i><b></b></div>
+                <div class="hv-pbody">
+                  <p class="hv-hello">Hello,<span>World.</span></p>
+                  <span class="hv-btn">Say hello</span>
+                </div>
+              </div>
+              <ul class="hv-chips">
+                <li class="hero-chip hv-chip hv-float" data-hover>PHP</li>
+                <li class="hero-chip hv-chip hv-float" data-hover>
+                  JavaScript
+                </li>
+                <li class="hero-chip hv-chip hv-float" data-hover>C#</li>
+                <li class="hero-chip hv-chip hv-float" data-hover>MySQL</li>
+              </ul>
+            </div>
+          </div>
+          <figcaption>Based in Malaysia</figcaption>
+        </figure>
+      </div>
+
+      <!-- =======================
+HERO MARQUEE
+======================= -->
+      <div class="hero-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <p>Software Developer / Front-End / Back-End /</p>
+          <p>Software Developer / Front-End / Back-End /</p>
+          <p>Software Developer / Front-End / Back-End /</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+SERVICES SECTION
+======================= -->
+    <section class="services-section">
+      <div class="services-head">
+        <h2 class="services-title" aria-label="What can I do for you">
+          <span class="line" aria-hidden="true"
+            ><span class="line-inner">What can I</span></span
+          >
+          <span class="line" aria-hidden="true"
+            ><span class="line-inner">do for <em>you</em></span></span
+          >
+        </h2>
+        <p class="services-lead">
+          From the first layout to the last database query, here is where I can
+          help.
+        </p>
+      </div>
+
+      <div class="services-list">
+        <article class="service service--frontend" style="--i: 0">
+          <div class="svc-copy">
+            <span class="svc-index">01 / 04</span>
+            <div>
+              <h3 class="svc-title">Front-end</h3>
+              <p class="svc-text">
+                Responsive, user-friendly interfaces built with HTML, CSS,
+                JavaScript and jQuery, laid out with Bootstrap.
+              </p>
+              <ul class="svc-tags">
+                <li>HTML &amp; CSS</li>
+                <li>JavaScript</li>
+                <li>jQuery</li>
+                <li>Bootstrap</li>
+              </ul>
+            </div>
+          </div>
+          <div class="svc-visual" data-tilt>
+            <div class="svc-stage">
+              <div
+                class="abs sz svc-card"
+                style="--x: 3; --y: 3; --w: 26; --h: 22"
+              >
+                <div class="fx-bar"><i></i><i></i><i></i><b></b></div>
+                <div style="padding: calc(var(--s) * 1.6)">
+                  <span class="fx-line wd" style="--w: 14"></span>
+                  <span class="fx-line wd" style="--w: 9"></span>
+                  <span class="fx-line fx-line--soft wd" style="--w: 18"></span>
+                  <span class="fx-btn">Say hello</span>
+                  <div class="fx-tiles">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="abs" style="--x: 31.8; --y: 3">
+                <span
+                  class="fx-swatch"
+                  style="background: var(--accent)"
+                ></span>
+                <span
+                  class="fx-swatch"
+                  style="background: var(--accent-soft)"
+                ></span>
+                <span class="fx-swatch" style="background: var(--ink)"></span>
+              </div>
+              <div class="abs fx-pointer" style="--x: 9.5; --y: 15.2">
+                <span class="abs fx-ripple" style="--x: -0.4; --y: -0.4"></span>
+                <svg
+                  class="abs fx-cursor"
+                  style="--x: 0; --y: 0"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M4 2 L4 19 L8.5 15 L12 22 L15 20.6 L11.6 13.8 L17.5 13.6 Z"
+                    fill="#1f2622"
+                    stroke="#f3f5ee"
+                    stroke-width="1.2"
+                  />
+                </svg>
+              </div>
+              <span
+                class="abs svc-card"
+                style="
+                  --x: 29;
+                  --y: 22.6;
+                  padding: calc(var(--s) * 0.5) calc(var(--s) * 1.2);
+                "
+                >&lt;Button /&gt;</span
+              >
+            </div>
+          </div>
+        </article>
+
+        <article class="service service--backend" style="--i: 1">
+          <div class="svc-copy">
+            <span class="svc-index">02 / 04</span>
+            <div>
+              <h3 class="svc-title">Back-end</h3>
+              <p class="svc-text">
+                Server-side logic in PHP and in C# with ASP.NET: logins, forms
+                and the records behind them.
+              </p>
+              <ul class="svc-tags">
+                <li>PHP</li>
+                <li>C#</li>
+                <li>ASP.NET</li>
+              </ul>
+            </div>
+          </div>
+          <div class="svc-visual" data-tilt>
+            <div class="svc-stage">
+              <svg
+                class="abs sz"
+                style="--x: 0; --y: 0; --w: 40; --h: 28"
+                viewBox="0 0 40 28"
+              >
+                <path class="bx-link" d="M25 14 L29.9 14" />
+                <path class="bx-link" d="M32.5 5.7 L32.5 22.3" />
+              </svg>
+              <div
+                class="abs sz svc-card bx-term"
+                style="--x: 3; --y: 6; --w: 22; --h: 16"
+              >
+                <div class="fx-bar"><i></i><i></i><i></i><b></b></div>
+                <div class="bx-lines">
+                  <span><b class="ok">$</b> php -S localhost:8000</span>
+                  <span
+                    ><b class="m">GET </b> /students <b class="ok">200</b></span
+                  >
+                  <span
+                    ><b class="m">POST</b> /login <b class="ok">200</b></span
+                  >
+                  <span
+                    ><b class="m">GET </b> /results <b class="ok">200</b></span
+                  >
+                  <span
+                    ><b class="ok">&#10003;</b> roles checked<span
+                      class="hv-cursor"
+                    ></span
+                  ></span>
+                </div>
+              </div>
+              <div
+                class="abs sz bx-flow"
+                style="--x: 28; --y: 3; --w: 9; --h: 22"
+              >
+                <span class="bx-node">Client</span>
+                <span class="bx-node">API</span>
+                <span class="bx-node">Database</span>
+                <span class="bx-packet"></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="service service--database" style="--i: 2">
+          <div class="svc-copy">
+            <span class="svc-index">03 / 04</span>
+            <div>
+              <h3 class="svc-title">Database</h3>
+              <p class="svc-text">
+                Designing and querying MySQL databases, with clear tables and
+                relations so data stays organised and easy to report on.
+              </p>
+              <ul class="svc-tags">
+                <li>MySQL</li>
+                <li>SQL</li>
+              </ul>
+            </div>
+          </div>
+          <div class="svc-visual" data-tilt>
+            <div class="svc-stage">
+              <svg
+                class="abs sz"
+                style="--x: 0; --y: 0; --w: 40; --h: 28"
+                viewBox="0 0 40 28"
+              >
+                <path class="db-rel" d="M15 7.2 C18 7.2 18 12 18 16.5" />
+                <path class="db-rel" d="M26 6.4 C23 6.4 23 12 23 16.5" />
+              </svg>
+              <div class="abs svc-card db-table" style="--x: 3; --y: 3">
+                <h4>students</h4>
+                <p>id <span>PK</span></p>
+                <p>name <span>text</span></p>
+                <p>role <span>enum</span></p>
+              </div>
+              <div class="abs svc-card db-table" style="--x: 26; --y: 3">
+                <h4>subjects</h4>
+                <p>id <span>PK</span></p>
+                <p>title <span>text</span></p>
+              </div>
+              <div class="abs svc-card db-table" style="--x: 14.5; --y: 16.5">
+                <h4>results</h4>
+                <p>student_id <span>FK</span></p>
+                <p>subject_id <span>FK</span></p>
+                <p>mark <span>int</span></p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="service service--cyber" style="--i: 3">
+          <div class="svc-copy">
+            <span class="svc-index">04 / 04</span>
+            <div>
+              <h3 class="svc-title">Cybersecurity<small>(Soon)</small></h3>
+              <p class="svc-text">
+                Coming soon. This service is on the way, so check back for
+                updates.
+              </p>
+              <ul class="svc-tags">
+                <li>Coming soon</li>
+              </ul>
+            </div>
+          </div>
+          <div class="svc-visual" data-tilt>
+            <div class="svc-stage">
+              <svg
+                class="abs cy-shield"
+                style="--x: 12.5; --y: 3"
+                viewBox="0 0 30 36"
+              >
+                <path
+                  d="M15 2 L28 7 V18 C28 26 22 32 15 34 C8 32 2 26 2 18 V7 Z"
+                />
+                <rect
+                  class="cy-lock"
+                  x="10.5"
+                  y="15"
+                  width="9"
+                  height="7"
+                  rx="1"
+                />
+                <path
+                  class="cy-shackle"
+                  d="M12 15 V12.5 a3 3 0 0 1 6 0 V15"
+                  stroke="#7b2236"
+                />
+              </svg>
+              <span class="abs cy-scan" style="--x: 12.5; --y: 3"></span>
+              <span class="abs cy-badge" style="--x: 16.8; --y: 23.4"
+                >SOON</span
+              >
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHT -->
+    <section class="highlight-section">
+      <h5>
+        I turn creative ideas into meaningful digital experiences through clean
+        code, thoughtful design, and continuous learning.
+      </h5>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section">
+      <div class="about-content">
+        <div class="about-left">
+          <h2>About Me</h2>
+          <p>
+            I'm an aspiring Software Engineer who builds modern, user-friendly
+            web applications and solves real-world problems through technology.
+            I learn by building, and every project sharpens my problem-solving
+            and coding.
+          </p>
+        </div>
+        <div class="about-right">
+          <div class="about-desc" id="aboutStack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="project-section">
+      <div class="project-title">
+        <h2>Projects</h2>
+      </div>
+
+      <div
+        class="pslider"
+        id="pSlider"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Projects"
+      >
+        <div class="pslider__track" id="pTrack"></div>
+      </div>
+      <div class="pslider__nav">
+        <div class="pslider__status">
+          <span class="pslider__count" id="pCount" aria-live="polite"
+            >01 / 06</span
+          >
+          <p class="pslider__hint">
+            Drag, swipe, use the arrows or pick a side card.
+          </p>
+        </div>
+        <div class="pnav">
+          <button type="button" id="pPrev" aria-label="Previous project">
+            &larr;
+          </button>
+          <button type="button" id="pNext" aria-label="Next project">
+            &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARN MORE -->
+    <section class="certs-section" aria-labelledby="certsTitle">
+      <div class="certs-head">
+        <div>
+          <p class="certs-kicker">What I have studied</p>
+          <h3 class="certs-title" id="certsTitle">
+            Certifications <span>(10)</span>
+          </h3>
+        </div>
+      </div>
+      <div class="certs-ledger" id="certGrid"></div>
+    </section>
+
+    <section class="learnmore-section">
+      <h2>Want to Know more About Me?</h2>
+    </section>
+    <dialog class="cert-view" id="certView" aria-label="Certificate">
+      <img src="" alt="" />
+      <div class="cert-view__bar">
+        <p><b></b><span></span></p>
+        <button
+          type="button"
+          class="cert-view__close"
+          aria-label="Close certificate"
+        >
+          &times;
+        </button>
+      </div>
+    </dialog>
+
+    <!-- FOOTER -->
+    <footer class="footer-section">
+      <div class="bubbles"></div>
+
+      <div class="footer-content">
+        <div class="footer-left">
+          <p>Contact Me</p>
+          <h2>
+            <span class="line"><span class="line-inner">Let's work</span></span>
+            <span class="line grey-font"
+              ><span class="line-inner">together</span></span
+            >
+          </h2>
+
+          <div class="footer-desc">
+            <p>
+              Have an idea, a project, or an opportunity in mind? Let's connect
+              and create something meaningful together.
+            </p>
+          </div>
+
+          <div class="footer-socmed">
+            <a
+              href="https://www.linkedin.com/in/muhammad-aqiff-adrian-206447228/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="LinkedIn"
+            >
+              <span class="icon"><i class="fab fa-linkedin-in"></i></span>
+              <span class="label">LinkedIn</span>
+            </a>
+            <a
+              href="https://github.com/adreann"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="GitHub"
+            >
+              <span class="icon"><i class="fab fa-github"></i></span>
+              <span class="label">GitHub</span>
+            </a>
+            <a
+              href="https://wa.link/icdp6r"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              aria-label="WhatsApp"
+            >
+              <span class="icon"><i class="fab fa-whatsapp"></i></span>
+              <span class="label">WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-right">
+          <div class="drop">
+            <span class="label">Drop me a line</span>
+            <a class="email" href="mailto:aqiffadriann@gmail.com">
+              aqiffadriann
+              <span>@gmail.com</span>
+            </a>
+            <a
+              class="mail-btn"
+              href="mailto:aqiffadriann@gmail.com?subject=Hello%20Adrian&body=Hi%20Adrian%2C%0A%0A"
+            >
+              <span>Say hello</span>
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =======================
+PROJECT DETAIL
+======================= -->
+    <div
+      class="pdetail"
+      id="pDetail"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="Project details"
+    >
+      <button
+        type="button"
+        class="pdetail__close"
+        id="pClose"
+        aria-label="Close project"
+      >
+        &times;
+      </button>
+      <figure class="pdetail__slot">
+        <img class="pd-main" src="" alt="" />
+        <div class="pd-thumbs" role="group" aria-label="Screenshots"></div>
+      </figure>
+      <div class="pdetail__info">
+        <span class="pd-cat"></span>
+        <h3 class="pd-title"></h3>
+        <p class="pd-desc"></p>
+        <ul class="pd-tags"></ul>
+        <div class="pd-links">
+          <a class="pd-link" data-link="live">Live demo</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gooey filter (needed for the bubble effect) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <filter id="blob">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+          <feColorMatrix
+            in="blur"
+            mode="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
+            result="blob"
+          />
+        </filter>
+      </defs>
+    </svg>
+
+    <script>
+      const ICON_BASE =
+        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/";
+
+      const aboutData = [
+        {
+          category: "Core",
+          items: [
+            { name: "PHP", icon: "php/php-original" },
+            { name: "MySQL", icon: "mysql/mysql-original" },
+            { name: "JavaScript", icon: "javascript/javascript-original" },
+            { name: "jQuery", icon: "jquery/jquery-original" },
+            { name: "Bootstrap", icon: "bootstrap/bootstrap-original" },
+            { name: "HTML", icon: "html5/html5-original" },
+            { name: "CSS", icon: "css3/css3-original" },
+          ],
+        },
+        {
+          category: "Familiar",
+          items: [
+            { name: "C#", icon: "csharp/csharp-original" },
+            { name: "ASP.NET", icon: "dotnetcore/dotnetcore-original" },
+            { name: "Kotlin", icon: "kotlin/kotlin-original" },
+            { name: "Python", icon: "python/python-original" },
+            { name: "Flutter", icon: "flutter/flutter-original" },
+          ],
+        },
+        {
+          category: "Tools",
+          items: [
+            { name: "Git", icon: "git/git-original" },
+            { name: "GitHub", icon: "github/github-original" },
+            { name: "VS Code", icon: "vscode/vscode-original" },
+            { name: "XAMPP" },
+          ],
+        },
+      ];
+
+      const renderAbout = (groups) =>
+        groups
+          .map(
+            ({ category, items }) => `
+              <div class="stack-row">
+                <h4 class="stack-label">${category}</h4>
+                <ul class="stack-items">
+                  ${items
+                    .map(
+                      ({ name, icon }) => `
+                    <li class="stack-item">
+                      ${icon ? `<img src="${ICON_BASE}${icon}.svg" alt="" loading="lazy" />` : ""}
+                      <span>${name}</span>
+                    </li>`,
+                    )
+                    .join("")}
+                </ul>
+              </div>`,
+          )
+          .join("");
+
+      document.getElementById("aboutStack").innerHTML = renderAbout(aboutData);
+
+      /* Gooey bubbles: sizes are multipliers of --u, so they stay in vw */
+      const bubbles = document.querySelector(".footer-section .bubbles");
+      const rand = (min, range) => min + Math.random() * range;
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < 128; i++) {
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.style.cssText = `
+          --size: calc(var(--u) * ${rand(2.2, 4.4)});
+          --distance: calc(var(--u) * ${rand(6.6, 4.4)});
+          --position: ${rand(0, 100)}vw;
+          --time: ${rand(2, 2)}s;
+          --delay: ${-rand(2, 2)}s;
+        `;
+        fragment.appendChild(bubble);
+      }
+      bubbles.appendChild(fragment);
+    </script>
+    <!-- =======================
+GSAP LIBRARIES
+======================= -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script>
+      window.gsap ||
+        document.write(
+          '<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"><\/script>',
+        );
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+      window.ScrollTrigger ||
+        document.write(
+          '<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"><\/script>',
+        );
+    </script>
+
+    <!-- =======================
+PROJECTS SLIDER SCRIPT
+======================= -->
+    <script>
+      /* Projects: 3D card wall. Five visible slots plus hidden ones for any
+         extra projects. The centre slot is
+         the active project; the others angle in toward it. Every slot size is
+         in --u units, so the wall scales with the rest of the page. */
+      (() => {
+        const IMG = "assets/projects/";
+        const projects = [
+          {
+            short: "Aim Training",
+            title: "Free Aim Training",
+            cat: "Web app",
+            label: "index.html",
+            tone: "ink",
+            features: ["Six drills", "Stats", "Crosshair editor"],
+            desc: "A browser aim trainer for a quick warm-up before you queue: six drills, graded results, progress stats and a crosshair editor, all saved in the browser with no install or account.",
+            tags: ["HTML", "CSS", "JavaScript", "Canvas", "Web Audio"],
+            images: ["aim-training.png"],
+            live: "https://adreann.github.io/free-aim-training/",
+            repo: "https://github.com/adreann/free-aim-training",
+          },
+          {
+            short: "School Results",
+            title: "School Result Management System",
+            cat: "Web app",
+            label: "results.php",
+            tone: "surface",
+            features: ["Enter results", "Update grades", "Reports"],
+            desc: "A web application that gives teachers one place to enter, update and review student results, then turn the same records into reports and analytics.",
+            tags: ["PHP", "MySQL", "JavaScript", "jQuery", "Bootstrap"],
+            images: ["P1.png", "P12.png", "P13.png", "P14.png"],
+          },
+          {
+            short: "E-commerce",
+            title: "E-commerce Website",
+            cat: "Web app",
+            label: "shop",
+            tone: "ink",
+            features: ["Showcase", "Pricing", "Brand story"],
+            desc: "A responsive online store with a dark, editorial look: clear navigation, seasonal product showcases, dynamic pricing and brand story sections.",
+            tags: ["PHP", "MySQL", "JavaScript", "jQuery", "Bootstrap"],
+            images: ["ecommerce.png"],
+          },
+          {
+            short: "Inventory",
+            title: "Inventory Management System",
+            cat: "Web app",
+            label: "inventory.aspx",
+            tone: "rose",
+            features: ["Add products", "Track stock", "Edit records"],
+            desc: "An ASP.NET web application that keeps stock records accurate: add, update, delete and track products in one place.",
+            tags: ["C#", "ASP.NET"],
+            images: ["ASP.png"],
+          },
+          {
+            short: "SIS App",
+            title: "Student Information System",
+            cat: "Android app",
+            label: "SIS.apk",
+            tone: "ink",
+            features: ["Records", "Schedules", "Profile"],
+            desc: "A native Android app where students check their academic records, course schedules and personal details from their phone.",
+            tags: ["Kotlin", "Android Studio"],
+            images: [
+              "P2.png",
+              "P22.png",
+              "P23.png",
+              "P24.png",
+              "P25.png",
+              "P26.png",
+              "P27.png",
+            ],
+          },
+          {
+            short: "Coffee Vote",
+            title: "Coffee Shop Voting System",
+            cat: "Desktop app",
+            label: "VotingForm.cs",
+            tone: "surface",
+            features: ["Cast votes", "View results", "Real time"],
+            desc: "A Windows Forms desktop app where customers vote for their favourite coffee shop and see the results in real time, with the votes stored in MySQL.",
+            tags: ["C#", "Windows Forms", "MySQL", "OOP"],
+            images: ["P4.png", "P42.png", "P43.png"],
+          },
+        ];
+
+        /* Cover photos: stock images that set the scene for each project.
+           The real screenshots only open in the gallery. */
+        const COVERS = [
+          {
+            id: "1542751371-adc38448a05e",
+            alt: "A player in a headset at a gaming PC",
+          },
+          {
+            id: "1580582932707-520aed937b7b",
+            alt: "An empty classroom with desks facing a board",
+          },
+          {
+            id: "1472851294608-062f824d29cc",
+            alt: "An Open sign hanging in a shop window",
+          },
+          {
+            id: "1553413077-190dd305871c",
+            alt: "A warehouse aisle lined with stocked shelves",
+          },
+          {
+            id: "1512941937669-90a1b58e7e9c",
+            alt: "A smartphone home screen full of apps",
+          },
+          {
+            id: "1495474472287-4d71bcdd2085",
+            alt: "Friends raising cups of latte art",
+          },
+        ];
+        const coverSrc = (i) =>
+          `https://images.unsplash.com/photo-${COVERS[i].id}?auto=format&fit=crop&w=1000&q=70`;
+
+        /* Slots left to right, in --u units. Wide: full wall. Narrow: one card
+           with its neighbours peeking in from the edges. */
+        const WIDE = [
+          { w: 11, h: 22, z: 7, ry: 38, cut: 9 },
+          { w: 13.5, h: 26, z: 3, ry: 18, cut: 5 },
+          { w: 27, h: 36, z: 0, ry: 0, cut: 0 },
+          { w: 13.5, h: 26, z: 3, ry: -18, cut: 5 },
+          { w: 11, h: 22, z: 7, ry: -38, cut: 9 },
+          { w: 0, h: 22, z: 0, ry: -38, cut: 9, hide: true },
+        ];
+        const NARROW = [
+          { w: 0, h: 22, z: 0, ry: 30, cut: 8, hide: true },
+          { w: 2, h: 30, z: 0, ry: 30, cut: 8, peek: true },
+          { w: 24, h: 40, z: 0, ry: 0, cut: 0 },
+          { w: 2, h: 30, z: 0, ry: -30, cut: 8, peek: true },
+          { w: 0, h: 22, z: 0, ry: -30, cut: 8, hide: true },
+          { w: 0, h: 22, z: 0, ry: -30, cut: 8, hide: true },
+        ];
+        /* Tablet: the outer pair steps out so the centre card keeps its size */
+        const MID = [
+          { w: 0, h: 22, z: 0, ry: 38, cut: 9, hide: true },
+          { w: 13.5, h: 26, z: 3, ry: 18, cut: 5 },
+          { w: 27, h: 36, z: 0, ry: 0, cut: 0 },
+          { w: 13.5, h: 26, z: 3, ry: -18, cut: 5 },
+          { w: 0, h: 22, z: 0, ry: -38, cut: 9, hide: true },
+          { w: 0, h: 22, z: 0, ry: -38, cut: 9, hide: true },
+        ];
+        const GAP = 1;
+        const CENTRE = 2;
+        const N = projects.length;
+
+        const box = document.getElementById("pSlider");
+        const track = document.getElementById("pTrack");
+        const count = document.getElementById("pCount");
+        const detail = document.getElementById("pDetail");
+        const mainImg = detail.querySelector(".pd-main");
+        const thumbs = detail.querySelector(".pd-thumbs");
+        const root = document.documentElement;
+        const narrowMq = window.matchMedia("(max-width: 768px)");
+        const midMq = window.matchMedia("(max-width: 1100px)");
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        /* pos[i] is the slot card i sits in. Project 1 starts in the centre. */
+        let pos = projects.map((_, i) => (i + CENTRE) % N);
+        let cards = [];
+        let lastTrigger = null;
+
+        const pad = (n) => String(n).padStart(2, "0");
+        const plural = (n) => `${n} screenshot${n > 1 ? "s" : ""}`;
+
+        const poly = (slot, side) => {
+          if (!slot.cut) return "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
+          const c = slot.cut;
+          return side < 0
+            ? `polygon(0% 0%, 100% ${c}%, 100% ${100 - c}%, 0% 100%)`
+            : `polygon(0% ${c}%, 100% 0%, 100% 100%, 0% ${100 - c}%)`;
+        };
+
+        const cardHTML = (p, i) => `
+          <article class="pcard pcard--${p.tone}" data-i="${i}" tabindex="0"
+            aria-roledescription="slide" aria-label="${p.title}, ${i + 1} of ${N}">
+            <div class="pcard__face">
+              <div class="pv-chrome" aria-hidden="true"><i></i><i></i><i></i><b>${p.label}</b></div>
+              <div class="pv-cover"><img src="${coverSrc(i)}" alt="${COVERS[i].alt}" loading="lazy" draggable="false" /></div>
+              <div class="pv-rows" aria-hidden="true">${p.features.map((f) => `<div class="pv-row">${f}</div>`).join("")}</div>
+              <div class="pv-head">
+                <div class="pv-meta"><span class="pv-index">${pad(i + 1)}</span><span class="pv-cat">${p.cat}</span></div>
+                <h3 class="pv-title"><span class="short">${p.short}</span><span class="full">${p.title}</span></h3>
+              </div>
+              <div class="pv-detail">
+                <p class="pv-desc">${p.desc}</p>
+                <ul class="pv-tags">${p.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
+                <div class="pv-links">
+                  <button type="button" class="pv-link" data-shots="${i}">${plural(p.images.length)}</button>
+                  ${p.live ? `<a class="pv-link pv-link--solid" href="${p.live}" target="_blank" rel="noopener noreferrer">Live demo &#8599;</a>` : ""}
+                  ${p.repo ? `<a class="pv-link pv-link--icon" href="${p.repo}" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub" title="Source code on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>` : ""}
+                </div>
+              </div>
+            </div>
+          </article>`;
+
+        const layout = () => {
+          const slots = narrowMq.matches ? NARROW : midMq.matches ? MID : WIDE;
+          const u =
+            parseFloat(getComputedStyle(root).getPropertyValue("--u")) || 1;
+          const avail = (box.clientWidth / window.innerWidth) * 100;
+          const shown = slots.filter((sl) => !sl.hide).length;
+          const total =
+            slots.reduce((a, sl) => a + sl.w, 0) + GAP * (shown - 1);
+          /* 0.88 leaves room for the side cards' 3D lean */
+          const k = Math.min(1, (avail * 0.88) / (total * u));
+          const unit = u * k;
+          /* x centre of each slot, relative to the wall's centre */
+          const xs = [];
+          let x = -(total * unit) / 2;
+          slots.forEach((sl) => {
+            if (sl.hide) return xs.push(x);
+            xs.push(x + (sl.w * unit) / 2);
+            x += (sl.w + GAP) * unit;
+          });
+          /* hidden end slots sit just outside their neighbours */
+          slots.forEach((sl, i) => {
+            if (sl.hide) xs[i] = i < CENTRE ? xs[i + 1] : xs[i - 1];
+          });
+          const maxH = Math.max(...slots.map((sl) => sl.h));
+          box.style.height = `${(maxH + 4) * unit}vw`;
+          return { slots, xs, unit };
+        };
+
+        const place = (instant = false) => {
+          const { slots, xs, unit } = layout();
+          cards.forEach((card, i) => {
+            const slot = slots[pos[i]];
+            const side = Math.sign(pos[i] - CENTRE);
+            const active = pos[i] === CENTRE;
+            if (instant) card.style.transition = "none";
+            card.style.width = `${slot.w * unit}vw`;
+            card.style.height = `${slot.h * unit}vw`;
+            card.style.transform = `translate(-50%, -50%) translateX(${xs[pos[i]]}vw) translateZ(${slot.z * unit}vw) rotateY(${slot.ry}deg)`;
+            card.style.clipPath = poly(slot, side);
+            card.style.opacity = slot.hide ? "0" : "1";
+            card.style.zIndex = String(10 - Math.abs(pos[i] - CENTRE));
+            card.classList.toggle("is-active", active);
+            card.classList.toggle("is-peek", !!slot.peek || !!slot.hide);
+            card.setAttribute("aria-hidden", slot.hide ? "true" : "false");
+            card.tabIndex = slot.hide ? -1 : 0;
+            card
+              .querySelectorAll("a, button")
+              .forEach((el) => (el.tabIndex = active ? 0 : -1));
+            if (instant) {
+              card.offsetWidth;
+              card.style.transition = "";
+            }
+          });
+          const current = pos.indexOf(CENTRE);
+          count.textContent = `${pad(current + 1)} / ${pad(N)}`;
+        };
+
+        const rotate = (dir) => {
+          const step = dir === "next" ? -1 : 1;
+          const next = pos.map((p) => (p + step + N) % N);
+          /* a card wrapping from one end to the other jumps unseen, then fades in */
+          const wrapping = cards.filter(
+            (_, i) => Math.abs(next[i] - pos[i]) > 1,
+          );
+          wrapping.forEach((card) => (card.style.transition = "none"));
+          pos = next;
+          place();
+          wrapping.forEach((card) => (card.style.opacity = "0"));
+          track.offsetWidth; /* commit the jump before fading back in */
+          wrapping.forEach((card) => (card.style.transition = ""));
+          place();
+        };
+
+        const bringToCentre = (i) => {
+          let d = pos[i] - CENTRE;
+          while (d !== 0) {
+            rotate(d > 0 ? "next" : "prev");
+            d += d > 0 ? -1 : 1;
+          }
+        };
+
+        /* Gallery dialog: screenshots only appear here, on request */
+        const show = (p, n) => {
+          mainImg.src = IMG + p.images[n];
+          mainImg.alt = `${p.title}, screenshot ${n + 1} of ${p.images.length}`;
+          thumbs
+            .querySelectorAll("button")
+            .forEach((b, j) => b.setAttribute("aria-current", j === n));
+        };
+
+        const open = (i, trigger) => {
+          const p = projects[i];
+          lastTrigger = trigger;
+          detail.querySelector(".pd-cat").textContent = p.cat;
+          detail.querySelector(".pd-title").textContent = p.title;
+          detail.querySelector(".pd-desc").textContent = p.desc;
+          detail.querySelector(".pd-tags").innerHTML = p.tags
+            .map((t) => `<li>${t}</li>`)
+            .join("");
+          const live = detail.querySelector('[data-link="live"]');
+          live.hidden = !p.live;
+          if (p.live) {
+            live.href = p.live;
+            live.target = "_blank";
+            live.rel = "noopener noreferrer";
+          }
+          thumbs.hidden = p.images.length < 2;
+          thumbs.innerHTML = p.images
+            .map(
+              (src, j) =>
+                `<button type="button" aria-label="Screenshot ${j + 1}"><img src="${IMG}${src}" alt="" /></button>`,
+            )
+            .join("");
+          thumbs
+            .querySelectorAll("button")
+            .forEach((b, j) => b.addEventListener("click", () => show(p, j)));
+          show(p, 0);
+          detail.hidden = false;
+          root.classList.add("is-locked");
+          if (window.gsap)
+            gsap.fromTo(detail, { opacity: 0 }, { opacity: 1, duration: 0.35 });
+          detail.querySelector("#pClose").focus({ preventScroll: true });
+        };
+
+        const close = () => {
+          if (detail.hidden) return;
+          detail.hidden = true;
+          root.classList.remove("is-locked");
+          if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+        };
+
+        track.innerHTML = projects.map(cardHTML).join("");
+        cards = [...track.children];
+        place(true);
+
+        /* Drag, swipe, click and keyboard */
+        let pressing = false;
+        let moved = false;
+        let startX = 0;
+        let steps = 0;
+        box.addEventListener("pointerdown", (e) => {
+          if (e.button > 0 || e.target.closest("a, button")) return;
+          pressing = true;
+          moved = false;
+          startX = e.clientX;
+          steps = 0;
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!pressing) return;
+          const dx = e.clientX - startX;
+          if (Math.abs(dx) > 6) {
+            moved = true;
+            box.classList.add("is-dragging");
+          }
+          const n = Math.floor(Math.abs(dx) / (window.innerWidth * 0.08));
+          if (n > steps) {
+            rotate(dx > 0 ? "prev" : "next");
+            steps = n;
+          }
+        });
+        window.addEventListener("pointerup", () => {
+          pressing = false;
+          box.classList.remove("is-dragging");
+          setTimeout(() => (moved = false), 0);
+        });
+        track.addEventListener("click", (e) => {
+          const shots = e.target.closest("[data-shots]");
+          if (shots) return open(+shots.dataset.shots, shots);
+          const card = e.target.closest(".pcard");
+          if (card && !moved && !card.classList.contains("is-active"))
+            bringToCentre(+card.dataset.i);
+        });
+        track.addEventListener("keydown", (e) => {
+          const card = e.target.closest(".pcard");
+          if (
+            card &&
+            e.target === card &&
+            (e.key === "Enter" || e.key === " ") &&
+            !card.classList.contains("is-active")
+          ) {
+            e.preventDefault();
+            bringToCentre(+card.dataset.i);
+          }
+        });
+        document
+          .getElementById("pPrev")
+          .addEventListener("click", () => rotate("prev"));
+        document
+          .getElementById("pNext")
+          .addEventListener("click", () => rotate("next"));
+        document.getElementById("pClose").addEventListener("click", close);
+        detail.addEventListener("click", (e) => {
+          if (e.target === detail) close();
+        });
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") return close();
+          if (!detail.hidden) return;
+          const r = box.getBoundingClientRect();
+          const inView = r.bottom > 0 && r.top < window.innerHeight;
+          if (inView && e.key === "ArrowLeft") rotate("prev");
+          if (inView && e.key === "ArrowRight") rotate("next");
+        });
+        let resizeTimer = 0;
+        window.addEventListener("resize", () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => place(true), 120);
+        });
+
+        /* Entrance: the wall rises in once */
+        if (window.gsap && window.ScrollTrigger && !reduced) {
+          gsap.registerPlugin(ScrollTrigger);
+          gsap.from(track, {
+            y: "4vw",
+            opacity: 0,
+            duration: 1.1,
+            ease: "expo.out",
+            scrollTrigger: { trigger: box, start: "top 80%" },
+          });
+        }
+      })();
+    </script>
+
+    <!-- =======================
+DEV BACKGROUND SCRIPT
+======================= -->
+    <script>
+      /* Background: drifting node network. Nodes link when close and reach toward the pointer. */
+      (() => {
+        const canvas = document.querySelector(".dev-bg__canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const root = document.documentElement;
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const list = document.querySelector(".dev-gutter__list");
+        if (list)
+          list.textContent = Array.from({ length: 90 }, (_, i) =>
+            String(i + 1).padStart(2, "0"),
+          ).join("\n");
+
+        let w = 0;
+        let h = 0;
+        let nodes = [];
+        let frame = 0;
+        const mouse = { x: -9999, y: -9999 };
+
+        const resize = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          root.style.setProperty("--screen-h", `${(h / w) * 100}vw`);
+          const count = Math.round(Math.min(46, Math.max(16, (w * h) / 32000)));
+          nodes = Array.from({ length: count }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: (Math.random() - 0.5) * 0.25,
+            s: 2 + Math.random() * 2.5,
+          }));
+          draw(false);
+        };
+
+        const draw = (step = true) => {
+          ctx.clearRect(0, 0, w, h);
+          const reach = w * 0.13;
+          nodes.forEach((n) => {
+            if (step) {
+              n.x += n.vx;
+              n.y += n.vy;
+              if (n.x < 0 || n.x > w) n.vx *= -1;
+              if (n.y < 0 || n.y > h) n.vy *= -1;
+            }
+          });
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < reach) {
+                ctx.strokeStyle = `rgba(31, 38, 34, ${(1 - d / reach) * 0.2})`;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+            const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+            if (dm < reach * 1.3) {
+              ctx.strokeStyle = `rgba(198, 42, 31, ${(1 - dm / (reach * 1.3)) * 0.5})`;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+            ctx.fillStyle =
+              dm < reach * 1.3
+                ? "rgba(198, 42, 31, 0.75)"
+                : "rgba(31, 38, 34, 0.35)";
+            ctx.fillRect(a.x - a.s / 2, a.y - a.s / 2, a.s, a.s);
+          }
+        };
+
+        const loop = () => {
+          draw();
+          frame = requestAnimationFrame(loop);
+        };
+        const start = () => {
+          if (!reduced && !frame) frame = requestAnimationFrame(loop);
+        };
+        const stop = () => {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        };
+
+        resize();
+        start();
+        window.addEventListener("resize", resize);
+        window.addEventListener(
+          "pointermove",
+          (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+          },
+          { passive: true },
+        );
+        document.addEventListener("visibilitychange", () =>
+          document.hidden ? stop() : start(),
+        );
+      })();
+    </script>
+
+    <!-- =======================
+GHOST CURSOR (React Bits)
+======================= -->
+    <script>
+      /* Ported from React Bits GhostCursor (https://reactbits.dev/animations/ghost-cursor).
+   Shaders, simulation and render loop are the official implementation; only the
+   React lifecycle was replaced with a plain function. */
+      (function () {
+        const VERTEX = `#version 300 es
+in vec2 aPosition;
+out vec2 vUv;
+void main() {
+  vUv = aPosition * 0.5 + 0.5;
+  gl_Position = vec4(aPosition, 0.0, 1.0);
+}`;
+
+        const NOISE = `
+vec2 hash2(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.103, 0.0973));
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.xx + p3.yz) * p3.zy) * 2.0 - 1.0;
+}
+
+vec3 gradientNoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  vec2 du = 30.0 * f * f * (f * (f - 2.0) + 1.0);
+  vec2 ga = hash2(i);
+  vec2 gb = hash2(i + vec2(1.0, 0.0));
+  vec2 gc = hash2(i + vec2(0.0, 1.0));
+  vec2 gd = hash2(i + vec2(1.0, 1.0));
+  float va = dot(ga, f);
+  float vb = dot(gb, f - vec2(1.0, 0.0));
+  float vc = dot(gc, f - vec2(0.0, 1.0));
+  float vd = dot(gd, f - vec2(1.0, 1.0));
+  float k = va - vb - vc + vd;
+  float value = va + u.x * (vb - va) + u.y * (vc - va) + u.x * u.y * k;
+  vec2 slope = ga + u.x * (gb - ga) + u.y * (gc - ga) + u.x * u.y * (ga - gb - gc + gd) + du * (u.yx * k + vec2(vb, vc) - va);
+  return vec3(value, slope);
+}
+`;
+
+        const SIM = `#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 fragColor;
+uniform sampler2D uState;
+uniform vec2 uSize;
+uniform float uDt;
+uniform float uTime;
+uniform float uDecay;
+uniform float uDrag;
+uniform vec2 uDrift;
+uniform float uTurbulence;
+uniform float uSwirl;
+uniform vec2 uFrom;
+uniform vec2 uTo;
+uniform float uRadius;
+uniform float uTrail;
+uniform float uIdle;
+uniform vec2 uVelocity;
+uniform vec4 uPuff;
+${NOISE}
+float erf(float x) {
+  float x2 = x * x;
+  return sign(x) * sqrt(1.0 - exp(-x2 * (1.2732395 + 0.147 * x2) / (1.0 + 0.147 * x2)));
+}
+vec2 curl(vec2 p) {
+  vec3 a = gradientNoise(p * uSwirl + vec2(uTime * 0.11, -uTime * 0.07));
+  vec3 b = gradientNoise(p * uSwirl * 2.03 + vec2(-uTime * 0.13, uTime * 0.09) + 17.3);
+  vec2 g = a.yz + b.yz * 0.5;
+  return vec2(g.y, -g.x);
+}
+vec4 fetch(vec2 p) {
+  if (p.x < 0.0 || p.y < 0.0 || p.x > uSize.x || p.y > uSize.y) return vec4(0.0);
+  return texture(uState, p / uSize);
+}
+void main() {
+  vec2 p = gl_FragCoord.xy;
+  vec4 here = texture(uState, vUv);
+  vec2 flow = here.gb + curl(p) * uTurbulence + uDrift;
+  vec4 state = fetch(p - flow * uDt);
+  float density = state.r * uDecay;
+  vec2 velocity = state.gb * uDrag;
+
+  float sigma = max(uRadius, 0.5);
+  vec2 ab = uTo - uFrom;
+  float len = length(ab);
+  float trail = 0.0;
+  if (len > 0.25) {
+    vec2 dir = ab / len;
+    vec2 ap = p - uFrom;
+    float along = dot(ap, dir);
+    float across = dot(ap, vec2(-dir.y, dir.x));
+    float k = 1.4142136 * sigma;
+    trail = exp(-across * across / (2.0 * sigma * sigma)) * 0.5 * (erf(along / k) - erf((along - len) / k));
+  }
+  vec2 dh = p - uTo;
+  float head = exp(-dot(dh, dh) / (2.0 * sigma * sigma));
+  density += uTrail * trail + uIdle * uDt * head;
+  velocity += (uVelocity - velocity) * clamp(trail * 0.65, 0.0, 1.0);
+
+  if (uPuff.w > 0.0) {
+    vec2 d = p - uPuff.xy;
+    float r2 = dot(d, d);
+    float g = exp(-r2 / (2.0 * uPuff.z * uPuff.z));
+    density += uPuff.w * g;
+    velocity += (r2 > 0.0001 ? d / sqrt(r2) : vec2(0.0)) * g * uPuff.w * uPuff.z * 2.2;
+  }
+
+  fragColor = vec4(clamp(density, 0.0, 6.0), velocity, 1.0);
+}`;
+
+        const SHADE = `#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 fragColor;
+uniform sampler2D uState;
+uniform vec2 uSimSize;
+uniform vec2 uView;
+uniform vec2 uHead;
+uniform float uHeadSize;
+uniform float uHeadAmount;
+uniform float uTime;
+uniform vec3 uColor;
+uniform float uDetail;
+uniform float uNoiseScale;
+uniform vec2 uFlow;
+uniform float uBrightness;
+uniform float uTheme;
+
+float hash(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  mat2 m = mat2(0.8776, 0.4794, -0.4794, 0.8776);
+  for (int i = 0; i < 4; i++) {
+    v += a * noise(p);
+    p = m * p * 2.0;
+    a *= 0.5;
+  }
+  return v;
+}
+float fbm5(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  mat2 m = mat2(0.8776, 0.4794, -0.4794, 0.8776);
+  for (int i = 0; i < 5; i++) {
+    v += a * noise(p);
+    p = m * p * 2.0;
+    a *= 0.52;
+  }
+  return v;
+}
+vec4 cubic(sampler2D tex, vec2 uv, vec2 size) {
+  vec2 st = uv * size - 0.5;
+  vec2 i = floor(st);
+  vec2 f = st - i;
+  vec2 f2 = f * f;
+  vec2 f3 = f2 * f;
+  vec2 w0 = (1.0 - 3.0 * f + 3.0 * f2 - f3) / 6.0;
+  vec2 w1 = (4.0 - 6.0 * f2 + 3.0 * f3) / 6.0;
+  vec2 w2 = (1.0 + 3.0 * f + 3.0 * f2 - 3.0 * f3) / 6.0;
+  vec2 w3 = f3 / 6.0;
+  vec2 g0 = w0 + w1;
+  vec2 g1 = w2 + w3;
+  vec2 c0 = (i + 0.5 + w1 / g0 - 1.0) / size;
+  vec2 c1 = (i + 0.5 + w3 / g1 + 1.0) / size;
+  vec4 a = texture(tex, c0) * g0.x + texture(tex, vec2(c1.x, c0.y)) * g1.x;
+  vec4 b = texture(tex, vec2(c0.x, c1.y)) * g0.x + texture(tex, c1) * g1.x;
+  return a * g0.y + b * g1.y;
+}
+float field(vec2 uv, vec2 p) {
+  vec2 d = p - uHead;
+  return cubic(uState, uv, uSimSize).r + uHeadAmount * exp(-dot(d, d) / (2.0 * uHeadSize * uHeadSize));
+}
+void main() {
+  vec2 p = vUv * uView;
+  float density = field(vUv, p);
+  if (density < 0.002) {
+    fragColor = vec4(0.0);
+    return;
+  }
+  vec2 step = vec2(1.5) / uSimSize;
+  float dx = field(vUv + vec2(step.x, 0.0), p + vec2(step.x * uView.x, 0.0)) - field(vUv - vec2(step.x, 0.0), p - vec2(step.x * uView.x, 0.0));
+  float dy = field(vUv + vec2(0.0, step.y), p + vec2(0.0, step.y * uView.y)) - field(vUv - vec2(0.0, step.y), p - vec2(0.0, step.y * uView.y));
+
+  vec2 n = (p + uFlow) * uNoiseScale;
+  float t = uTime;
+  vec2 q = vec2(fbm(n + t * 0.1), fbm(n + vec2(5.2, 1.3) + t * 0.1));
+  vec2 r = vec2(fbm(n + q * 1.8 + vec2(1.7, 9.2) + t * 0.15), fbm(n + q * 1.8 + vec2(8.3, 2.8) + t * 0.15));
+  float smoke = fbm5(n + r * 1.1);
+  float wisp = pow(smoothstep(0.18, 0.82, smoke), 2.0) * 2.8;
+  float body = density * mix(1.0, wisp, uDetail);
+  float cloud = body * smoothstep(0.0, 0.32, body) * 1.15;
+  if (cloud <= 0.0) {
+    fragColor = vec4(0.0);
+    return;
+  }
+
+  vec3 normal = normalize(vec3(-dx * 2.2, -dy * 2.2, 1.0) + vec3((q - 0.5) * 0.35 * uDetail, 0.0));
+  float light = 0.7 + 0.5 * max(dot(normal, normalize(vec3(-0.35, 0.55, 0.75))), 0.0);
+  float core = smoothstep(0.7, 2.2, cloud);
+
+  vec3 tint = mix(uColor * light, mix(uColor, vec3(1.0), 0.55) * light, core);
+  vec3 ink = mix(uColor, uColor * 0.78, core * 0.6) * (1.12 - 0.12 * light);
+  vec3 color = mix(tint * uBrightness, ink, uTheme) * cloud;
+  fragColor = vec4(color, cloud);
+}`;
+
+        const DOWN = `#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 fragColor;
+uniform sampler2D uSource;
+uniform vec2 uTexel;
+uniform float uThreshold;
+void main() {
+  vec4 a = texture(uSource, vUv + uTexel * vec2(-0.5, -0.5));
+  vec4 b = texture(uSource, vUv + uTexel * vec2(0.5, -0.5));
+  vec4 c = texture(uSource, vUv + uTexel * vec2(-0.5, 0.5));
+  vec4 d = texture(uSource, vUv + uTexel * vec2(0.5, 0.5));
+  vec4 color = (a + b + c + d) * 0.25;
+  float peak = max(color.r, max(color.g, color.b));
+  float keep = peak > 0.0 ? max(peak - uThreshold, 0.0) / peak : 0.0;
+  fragColor = color * keep;
+}`;
+
+        const BLUR = `#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 fragColor;
+uniform sampler2D uSource;
+uniform vec2 uDirection;
+void main() {
+  vec4 color = texture(uSource, vUv) * 0.181862;
+  color += (texture(uSource, vUv + uDirection * 1.423135) + texture(uSource, vUv - uDirection * 1.423135)) * 0.284316;
+  color += (texture(uSource, vUv + uDirection * 3.326702) + texture(uSource, vUv - uDirection * 3.326702)) * 0.106598;
+  color += (texture(uSource, vUv + uDirection * 5.242989) + texture(uSource, vUv - uDirection * 5.242989)) * 0.018156;
+  fragColor = color;
+}`;
+
+        const COMPOSITE = `#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 fragColor;
+uniform sampler2D uShade;
+uniform sampler2D uBloom0;
+uniform sampler2D uBloom1;
+uniform sampler2D uBloom2;
+uniform vec2 uShadeSize;
+uniform vec3 uWeights;
+uniform float uBloom;
+uniform float uPresence;
+uniform float uGrain;
+uniform float uEdge;
+uniform float uTime;
+uniform float uTheme;
+uniform vec3 uColor;
+
+float hash(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+vec4 cubic(sampler2D tex, vec2 uv, vec2 size) {
+  vec2 st = uv * size - 0.5;
+  vec2 i = floor(st);
+  vec2 f = st - i;
+  vec2 f2 = f * f;
+  vec2 f3 = f2 * f;
+  vec2 w0 = (1.0 - 3.0 * f + 3.0 * f2 - f3) / 6.0;
+  vec2 w1 = (4.0 - 6.0 * f2 + 3.0 * f3) / 6.0;
+  vec2 w2 = (1.0 + 3.0 * f + 3.0 * f2 - 3.0 * f3) / 6.0;
+  vec2 w3 = f3 / 6.0;
+  vec2 g0 = w0 + w1;
+  vec2 g1 = w2 + w3;
+  vec2 c0 = (i + 0.5 + w1 / g0 - 1.0) / size;
+  vec2 c1 = (i + 0.5 + w3 / g1 + 1.0) / size;
+  vec4 a = texture(tex, c0) * g0.x + texture(tex, vec2(c1.x, c0.y)) * g1.x;
+  vec4 b = texture(tex, vec2(c0.x, c1.y)) * g0.x + texture(tex, c1) * g1.x;
+  return a * g0.y + b * g1.y;
+}
+void main() {
+  vec4 shade = cubic(uShade, vUv, uShadeSize);
+  vec4 bloom = texture(uBloom0, vUv) * uWeights.x + texture(uBloom1, vUv) * uWeights.y + texture(uBloom2, vUv) * uWeights.z;
+  vec2 edge = min(vUv, 1.0 - vUv);
+  float vignette = mix(1.0 - uEdge, 1.0, clamp(min(edge.x, edge.y) * 2.0, 0.0, 1.0));
+  float fade = uPresence * vignette;
+  float grain = hash(gl_FragCoord.xy + fract(uTime * 7.13) * 91.7) - 0.5;
+  if (uTheme > 0.5) {
+    float coverage = 1.0 - exp(-(shade.a + bloom.a * uBloom * 0.6) * 0.95);
+    coverage = clamp(coverage * fade * (1.0 + grain * uGrain * 2.0), 0.0, 1.0);
+    vec3 pigment = shade.a > 0.0001 ? clamp(shade.rgb / shade.a, 0.0, 1.0) : uColor;
+    fragColor = vec4(pow(pigment, vec3(1.0 / 2.2)) * coverage, coverage);
+    return;
+  }
+  vec3 color = (shade.rgb + bloom.rgb * uBloom) * fade;
+  color = pow(1.0 - exp(-color * 0.95), vec3(1.0 / 2.2));
+  color += color * grain * uGrain * 2.0;
+  color = clamp(color + (hash(gl_FragCoord.xy * 1.37) - 0.5) / 255.0, 0.0, 1.0);
+  fragColor = vec4(color, max(color.r, max(color.g, color.b)));
+}`;
+
+        const INTRO_MS = 1900;
+
+        const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+        const parseColor = (value) => {
+          const text = String(value || "").trim();
+          const hex = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text);
+          if (hex) {
+            const full =
+              hex[1].length === 3
+                ? hex[1].replace(/./g, (digit) => digit + digit)
+                : hex[1];
+            return [0, 2, 4].map(
+              (index) => parseInt(full.slice(index, index + 2), 16) / 255,
+            );
+          }
+          const rgb = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(
+            text,
+          );
+          if (rgb)
+            return [rgb[1], rgb[2], rgb[3]].map((channel) =>
+              clamp(parseFloat(channel) / 255, 0, 1),
+            );
+          return [0.706, 0.592, 0.812];
+        };
+
+        const compile = (gl, type, source) => {
+          const shader = gl.createShader(type);
+          if (!shader) return null;
+          gl.shaderSource(shader, source);
+          gl.compileShader(shader);
+          return shader;
+        };
+
+        const link = (gl, vertex, fragmentSource) => {
+          const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
+          const program = vertex && fragment ? gl.createProgram() : null;
+          if (!vertex || !fragment || !program) {
+            if (fragment) gl.deleteShader(fragment);
+            return null;
+          }
+          gl.attachShader(program, vertex);
+          gl.attachShader(program, fragment);
+          gl.bindAttribLocation(program, 0, "aPosition");
+          gl.linkProgram(program);
+          return { program, fragment, uniforms: {} };
+        };
+
+        const inspect = (gl, vertex, item) => {
+          const linked = Boolean(
+            gl.getProgramParameter(item.program, gl.LINK_STATUS),
+          );
+          if (linked) {
+            const count = gl.getProgramParameter(
+              item.program,
+              gl.ACTIVE_UNIFORMS,
+            );
+            for (let index = 0; index < count; index++) {
+              const info = gl.getActiveUniform(item.program, index);
+              if (info)
+                item.uniforms[info.name] = gl.getUniformLocation(
+                  item.program,
+                  info.name,
+                );
+            }
+          } else {
+            const failed = [vertex, item.fragment].filter(
+              (shader) => !gl.getShaderParameter(shader, gl.COMPILE_STATUS),
+            );
+            if (failed.length)
+              failed.forEach((shader) =>
+                console.error(gl.getShaderInfoLog(shader)),
+              );
+            else console.error(gl.getProgramInfoLog(item.program));
+          }
+          return linked;
+        };
+
+        const mount = (
+          container,
+          canvas,
+          settings,
+          reduced,
+          firstRun,
+          onRestore,
+        ) => {
+          const gl = canvas.getContext("webgl2", {
+            alpha: true,
+            premultipliedAlpha: true,
+            antialias: false,
+            depth: false,
+            stencil: false,
+            powerPreference: "default",
+          });
+          if (!gl || !gl.getExtension("EXT_color_buffer_float")) {
+            return;
+          }
+          const parallel = gl.getExtension("KHR_parallel_shader_compile");
+          const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
+          const linked = [
+            link(gl, vertex, SIM),
+            link(gl, vertex, SHADE),
+            link(gl, vertex, DOWN),
+            link(gl, vertex, BLUR),
+            link(gl, vertex, COMPOSITE),
+          ];
+          const [
+            simProgram,
+            shadeProgram,
+            downProgram,
+            blurProgram,
+            compositeProgram,
+          ] = linked;
+          let ready = false;
+          let broken = false;
+
+          const complete = () =>
+            !parallel ||
+            linked.every(
+              (item) =>
+                !item ||
+                gl.getProgramParameter(
+                  item.program,
+                  parallel.COMPLETION_STATUS_KHR,
+                ),
+            );
+
+          const discard = () => {
+            if (gl.isContextLost()) return;
+            if (!ready && !complete()) {
+              requestAnimationFrame(discard);
+              return;
+            }
+            for (const item of linked) {
+              if (!item) continue;
+              gl.deleteShader(item.fragment);
+              gl.deleteProgram(item.program);
+            }
+            gl.deleteShader(vertex);
+          };
+
+          if (
+            !vertex ||
+            !simProgram ||
+            !shadeProgram ||
+            !downProgram ||
+            !blurProgram ||
+            !compositeProgram
+          ) {
+            discard();
+            return;
+          }
+          const programs = {
+            sim: simProgram,
+            shade: shadeProgram,
+            down: downProgram,
+            blur: blurProgram,
+            composite: compositeProgram,
+          };
+
+          const finish = () => {
+            if (!complete()) return false;
+            for (const item of Object.values(programs))
+              if (!inspect(gl, vertex, item)) broken = true;
+            ready = true;
+            return true;
+          };
+
+          if (!parallel) finish();
+          if (broken) {
+            discard();
+            return;
+          }
+
+          const vao = gl.createVertexArray();
+          gl.bindVertexArray(vao);
+          const buffer = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+          gl.bufferData(
+            gl.ARRAY_BUFFER,
+            new Float32Array([-1, -1, 3, -1, -1, 3]),
+            gl.STATIC_DRAW,
+          );
+          gl.enableVertexAttribArray(0);
+          gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+          gl.disable(gl.BLEND);
+          gl.disable(gl.DEPTH_TEST);
+
+          const createTarget = () => {
+            const texture = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, texture);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texParameteri(
+              gl.TEXTURE_2D,
+              gl.TEXTURE_WRAP_S,
+              gl.CLAMP_TO_EDGE,
+            );
+            gl.texParameteri(
+              gl.TEXTURE_2D,
+              gl.TEXTURE_WRAP_T,
+              gl.CLAMP_TO_EDGE,
+            );
+            const framebuffer = gl.createFramebuffer();
+            return { texture, framebuffer, width: 0, height: 0 };
+          };
+
+          const allocate = (target, width, height) => {
+            if (target.width === width && target.height === height)
+              return false;
+            target.width = width;
+            target.height = height;
+            gl.bindTexture(gl.TEXTURE_2D, target.texture);
+            gl.texImage2D(
+              gl.TEXTURE_2D,
+              0,
+              gl.RGBA16F,
+              width,
+              height,
+              0,
+              gl.RGBA,
+              gl.HALF_FLOAT,
+              null,
+            );
+            gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer);
+            gl.framebufferTexture2D(
+              gl.FRAMEBUFFER,
+              gl.COLOR_ATTACHMENT0,
+              gl.TEXTURE_2D,
+              target.texture,
+              0,
+            );
+            gl.clearColor(0, 0, 0, 0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            return true;
+          };
+
+          const sims = [createTarget(), createTarget()];
+          const shade = createTarget();
+          const downs = [createTarget(), createTarget(), createTarget()];
+          const blurs = [createTarget(), createTarget(), createTarget()];
+
+          const pass = (target, program) => {
+            gl.bindFramebuffer(
+              gl.FRAMEBUFFER,
+              target ? target.framebuffer : null,
+            );
+            gl.viewport(
+              0,
+              0,
+              target ? target.width : canvas.width,
+              target ? target.height : canvas.height,
+            );
+            gl.useProgram(program.program);
+            return program.uniforms;
+          };
+
+          const bind = (unit, texture) => {
+            gl.activeTexture(gl.TEXTURE0 + unit);
+            gl.bindTexture(gl.TEXTURE_2D, texture);
+          };
+
+          const view = { width: 1, height: 1, ratio: 1, sim: 0.25, shade: 1 };
+          const ghost = {
+            x: 0,
+            y: 0,
+            vx: 0,
+            vy: 0,
+            px: 0,
+            py: 0,
+            ready: false,
+          };
+          const pointer = { x: 0, y: 0, inside: false, moved: -1e9 };
+          const flow = { y: 0 };
+          const puffs = [];
+          let presence = 0;
+          let current = 0;
+          let raf = 0;
+          let last = 0;
+          let clock = 0;
+          let visible = true;
+          let pageVisible = document.visibilityState !== "hidden";
+          let lost = false;
+          let dirty = true;
+          let disposed = false;
+          let introLive = settings.intro && !reduced && firstRun;
+          let introStart = -1;
+
+          const resize = () => {
+            const s = settings;
+            const rect = container.getBoundingClientRect();
+            const width = Math.max(1, Math.round(rect.width));
+            const height = Math.max(1, Math.round(rect.height));
+            const ratio = Math.min(window.devicePixelRatio || 1, s.maxRatio);
+            view.width = width;
+            view.height = height;
+            view.ratio = ratio;
+            const cw = Math.max(1, Math.round(width * ratio));
+            const ch = Math.max(1, Math.round(height * ratio));
+            if (canvas.width !== cw || canvas.height !== ch) {
+              canvas.width = cw;
+              canvas.height = ch;
+            }
+            view.shade = Math.min(1, Math.sqrt(s.budget / (width * height)));
+            const sw = Math.max(8, Math.round(width * view.shade));
+            const sh = Math.max(8, Math.round(height * view.shade));
+            allocate(shade, sw, sh);
+            let w = Math.max(4, Math.round(sw / 2));
+            let h = Math.max(4, Math.round(sh / 2));
+            for (let i = 0; i < 3; i++) {
+              allocate(downs[i], w, h);
+              allocate(blurs[i], w, h);
+              w = Math.max(2, Math.round(w / 2));
+              h = Math.max(2, Math.round(h / 2));
+            }
+            view.sim = Math.min(0.35, 220 / Math.max(width, height));
+            const simW = Math.max(16, Math.round(width * view.sim));
+            const simH = Math.max(16, Math.round(height * view.sim));
+            allocate(sims[0], simW, simH);
+            allocate(sims[1], simW, simH);
+            dirty = true;
+          };
+
+          const simulate = (dt, active) => {
+            const s = settings;
+            const src = sims[current];
+            const dst = sims[1 - current];
+            const scale = view.sim;
+            const sigma = s.size * scale * 0.3;
+            const decay = Math.exp(-dt / (0.12 + s.trail * 0.022));
+            const u = pass(dst, programs.sim);
+            bind(0, src.texture);
+            gl.uniform1i(u.uState, 0);
+            gl.uniform2f(u.uSize, dst.width, dst.height);
+            gl.uniform1f(u.uDt, dt);
+            gl.uniform1f(u.uTime, clock);
+            gl.uniform1f(u.uDecay, decay);
+            gl.uniform1f(u.uDrag, Math.exp(-dt * 2.4));
+            gl.uniform2f(u.uDrift, 0, s.drift * 110 * scale);
+            gl.uniform1f(u.uTurbulence, s.turbulence * 70 * scale);
+            gl.uniform1f(u.uSwirl, 1 / Math.max(1, s.size * scale * 2.2));
+            gl.uniform2f(
+              u.uFrom,
+              ghost.px * scale,
+              (view.height - ghost.py) * scale,
+            );
+            gl.uniform2f(
+              u.uTo,
+              ghost.x * scale,
+              (view.height - ghost.y) * scale,
+            );
+            gl.uniform1f(u.uRadius, sigma);
+            gl.uniform1f(u.uTrail, active ? 0.42 * presence : 0);
+            gl.uniform1f(u.uIdle, active ? 0.22 * presence : 0);
+            gl.uniform2f(
+              u.uVelocity,
+              ghost.vx * scale * 0.5,
+              -ghost.vy * scale * 0.5,
+            );
+            const puff = puffs.shift();
+            if (puff) {
+              gl.uniform4f(
+                u.uPuff,
+                puff.x * scale,
+                (view.height - puff.y) * scale,
+                sigma * 1.4,
+                0.9,
+              );
+            } else {
+              gl.uniform4f(u.uPuff, 0, 0, 1, 0);
+            }
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+            current = 1 - current;
+          };
+
+          const render = () => {
+            const s = settings;
+            let u = pass(shade, programs.shade);
+            bind(0, sims[current].texture);
+            gl.uniform1i(u.uState, 0);
+            gl.uniform2f(u.uSimSize, sims[current].width, sims[current].height);
+            gl.uniform2f(u.uView, view.width, view.height);
+            gl.uniform2f(u.uHead, ghost.x, view.height - ghost.y);
+            gl.uniform1f(u.uHeadSize, s.size * 0.38);
+            gl.uniform1f(u.uHeadAmount, ghost.ready ? 0.8 * presence : 0);
+            gl.uniform1f(u.uTime, clock);
+            gl.uniform3fv(u.uColor, s.color);
+            gl.uniform1f(u.uDetail, s.detail);
+            gl.uniform1f(u.uNoiseScale, 2.4 / Math.max(20, s.size * 2.6));
+            gl.uniform2f(u.uFlow, 0, flow.y);
+            gl.uniform1f(u.uBrightness, s.brightness);
+            gl.uniform1f(u.uTheme, s.theme);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+            let source = shade;
+            for (let i = 0; i < 3; i++) {
+              u = pass(downs[i], programs.down);
+              bind(0, source.texture);
+              gl.uniform1i(u.uSource, 0);
+              gl.uniform2f(u.uTexel, 1 / source.width, 1 / source.height);
+              gl.uniform1f(u.uThreshold, i === 0 ? s.threshold : 0);
+              gl.drawArrays(gl.TRIANGLES, 0, 3);
+              u = pass(blurs[i], programs.blur);
+              bind(0, downs[i].texture);
+              gl.uniform1i(u.uSource, 0);
+              gl.uniform2f(u.uDirection, 1 / downs[i].width, 0);
+              gl.drawArrays(gl.TRIANGLES, 0, 3);
+              u = pass(downs[i], programs.blur);
+              bind(0, blurs[i].texture);
+              gl.uniform1i(u.uSource, 0);
+              gl.uniform2f(u.uDirection, 0, 1 / blurs[i].height);
+              gl.drawArrays(gl.TRIANGLES, 0, 3);
+              source = downs[i];
+            }
+
+            u = pass(null, programs.composite);
+            bind(0, shade.texture);
+            bind(1, downs[0].texture);
+            bind(2, downs[1].texture);
+            bind(3, downs[2].texture);
+            gl.uniform1i(u.uShade, 0);
+            gl.uniform1i(u.uBloom0, 1);
+            gl.uniform1i(u.uBloom1, 2);
+            gl.uniform1i(u.uBloom2, 3);
+            gl.uniform2f(u.uShadeSize, shade.width, shade.height);
+            const spread = s.bloomRadius;
+            gl.uniform3f(
+              u.uWeights,
+              1,
+              0.6 + 0.4 * spread,
+              0.25 + 0.75 * Math.min(1, spread * spread * 0.5),
+            );
+            gl.uniform1f(u.uBloom, s.bloom);
+            gl.uniform1f(u.uPresence, presence);
+            gl.uniform1f(u.uGrain, s.grain);
+            gl.uniform1f(u.uEdge, s.edge);
+            gl.uniform1f(u.uTime, clock);
+            gl.uniform1f(u.uTheme, s.theme);
+            gl.uniform3fv(u.uColor, s.color);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+          };
+
+          const hold = () => {
+            last = performance.now();
+            if (pointer.moved > -1e9) pointer.moved = last;
+            if (ghost.ready && pointer.inside) {
+              ghost.x = ghost.px = pointer.x;
+              ghost.y = ghost.py = pointer.y;
+              ghost.vx = ghost.vy = 0;
+            }
+          };
+
+          const frame = (now) => {
+            raf = 0;
+            if (lost) return;
+            if (!ready) {
+              if (gl.isContextLost()) return;
+              if (!finish()) {
+                hold();
+                if (visible && pageVisible) raf = requestAnimationFrame(frame);
+                return;
+              }
+              if (broken) {
+                dispose();
+                return;
+              }
+            }
+            const dt = clamp((now - last) / 1000 || 0, 0, 0.05);
+            last = Math.max(last, now);
+            clock += dt;
+            const s = settings;
+            if (dirty) resize();
+            dirty = false;
+
+            if (introLive) {
+              if (introStart < 0) introStart = now + 280;
+              const t = (now - introStart) / INTRO_MS;
+              if (t >= 0) {
+                const e = t < 1 ? t * t * (3 - 2 * t) : 1;
+                const x =
+                  view.width * (0.16 + 0.44 * e + 0.05 * Math.sin(e * Math.PI));
+                const y =
+                  view.height *
+                  (0.7 - 0.24 * e - 0.1 * Math.sin(e * Math.PI * 2));
+                if (!ghost.ready) {
+                  ghost.x = ghost.px = x;
+                  ghost.y = ghost.py = y;
+                  ghost.vx = ghost.vy = 0;
+                  ghost.ready = true;
+                }
+                pointer.x = x;
+                pointer.y = y;
+                pointer.inside = true;
+                pointer.moved = now;
+                if (t >= 1) introLive = false;
+              }
+            }
+
+            const idle = now - pointer.moved;
+            const target = !ghost.ready
+              ? 0
+              : idle < s.fadeDelay
+                ? 1
+                : Math.max(0, 1 - (idle - s.fadeDelay) / s.fadeDuration);
+            presence +=
+              (target - presence) *
+              (1 - Math.exp(-dt / (target > presence ? 0.12 : 0.08)));
+            if (Math.abs(target - presence) < 0.002) presence = target;
+
+            ghost.px = ghost.x;
+            ghost.py = ghost.y;
+            if (ghost.ready) {
+              if (pointer.inside) {
+                const stiffness = 520 * Math.pow(1 - s.inertia, 2) + 26;
+                const damping = 2 * Math.sqrt(stiffness) * 0.92;
+                const steps = Math.max(1, Math.ceil(dt / (1 / 240)));
+                const h = dt / steps;
+                for (let i = 0; i < steps; i++) {
+                  ghost.vx +=
+                    (stiffness * (pointer.x - ghost.x) - damping * ghost.vx) *
+                    h;
+                  ghost.vy +=
+                    (stiffness * (pointer.y - ghost.y) - damping * ghost.vy) *
+                    h;
+                  ghost.x += ghost.vx * h;
+                  ghost.y += ghost.vy * h;
+                }
+              } else {
+                const glide = Math.pow(s.inertia, dt * 60);
+                ghost.vx *= glide;
+                ghost.vy *= glide;
+                ghost.x += ghost.vx * dt;
+                ghost.y += ghost.vy * dt;
+              }
+            }
+            flow.y -= s.drift * 110 * dt;
+
+            simulate(dt, presence > 0.01);
+            render();
+
+            const busy =
+              introLive || target > 0 || presence > 0.001 || puffs.length > 0;
+            if (!busy) {
+              for (const target of sims) {
+                gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer);
+                gl.clearColor(0, 0, 0, 0);
+                gl.clear(gl.COLOR_BUFFER_BIT);
+              }
+              gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+              gl.viewport(0, 0, canvas.width, canvas.height);
+              gl.clearColor(0, 0, 0, 0);
+              gl.clear(gl.COLOR_BUFFER_BIT);
+              return;
+            }
+            if (visible && pageVisible) raf = requestAnimationFrame(frame);
+          };
+
+          const wake = () => {
+            if (raf || lost || !visible || !pageVisible) return;
+            last = performance.now();
+            raf = requestAnimationFrame(frame);
+          };
+
+          const locate = (event) => {
+            const rect = container.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            return {
+              x,
+              y,
+              inside: x >= 0 && y >= 0 && x <= rect.width && y <= rect.height,
+            };
+          };
+
+          const onPointerMove = (event) => {
+            const spot = locate(event);
+            if (spot.inside) introLive = false;
+            if (!spot.inside) {
+              if (pointer.inside) onLeave();
+              return;
+            }
+            if (!pointer.inside && !ghost.ready) {
+              ghost.x = ghost.px = spot.x;
+              ghost.y = ghost.py = spot.y;
+              ghost.vx = ghost.vy = 0;
+              ghost.ready = true;
+            } else if (!pointer.inside && presence < 0.05) {
+              ghost.x = ghost.px = spot.x;
+              ghost.y = ghost.py = spot.y;
+              ghost.vx = ghost.vy = 0;
+            }
+            pointer.x = spot.x;
+            pointer.y = spot.y;
+            pointer.inside = true;
+            pointer.moved = performance.now();
+            wake();
+          };
+
+          const onPointerDown = (event) => {
+            const spot = locate(event);
+            if (!spot.inside) return;
+            onPointerMove(event);
+            if (settings.clickPuff) {
+              puffs.push({ x: spot.x, y: spot.y });
+              wake();
+            }
+          };
+
+          const onLeave = () => {
+            const now = performance.now();
+            if (pointer.inside && now - pointer.moved < settings.fadeDelay)
+              pointer.moved = now;
+            pointer.inside = false;
+            wake();
+          };
+
+          window.addEventListener("pointermove", onPointerMove, {
+            passive: true,
+          });
+          window.addEventListener("pointerdown", onPointerDown, {
+            passive: true,
+          });
+          document.documentElement.addEventListener("pointerleave", onLeave);
+
+          const onLost = (event) => {
+            event.preventDefault();
+            lost = true;
+            cancelAnimationFrame(raf);
+            raf = 0;
+          };
+          const onRestored = () => onRestore();
+          canvas.addEventListener("webglcontextlost", onLost);
+          canvas.addEventListener("webglcontextrestored", onRestored);
+
+          const resizeObserver = new ResizeObserver(() => {
+            dirty = true;
+            wake();
+          });
+          resizeObserver.observe(container);
+
+          const intersection = new IntersectionObserver((entries) => {
+            visible = entries.some((entry) => entry.isIntersecting);
+            wake();
+          });
+          intersection.observe(container);
+
+          const onVisibility = () => {
+            pageVisible = document.visibilityState !== "hidden";
+            wake();
+          };
+          document.addEventListener("visibilitychange", onVisibility);
+
+          const dispose = () => {
+            if (disposed) return;
+            disposed = true;
+            cancelAnimationFrame(raf);
+            resizeObserver.disconnect();
+            intersection.disconnect();
+            window.removeEventListener("pointermove", onPointerMove);
+            window.removeEventListener("pointerdown", onPointerDown);
+            document.documentElement.removeEventListener(
+              "pointerleave",
+              onLeave,
+            );
+            document.removeEventListener("visibilitychange", onVisibility);
+            canvas.removeEventListener("webglcontextlost", onLost);
+            canvas.removeEventListener("webglcontextrestored", onRestored);
+            if (!gl.isContextLost()) {
+              for (const target of [...sims, shade, ...downs, ...blurs]) {
+                gl.deleteFramebuffer(target.framebuffer);
+                gl.deleteTexture(target.texture);
+              }
+              gl.deleteBuffer(buffer);
+              gl.deleteVertexArray(vao);
+              discard();
+            }
+          };
+
+          resize();
+          if (introLive) wake();
+          return dispose;
+        };
+
+        const DEFAULTS = {
+          color: "#B497CF",
+          brightness: 1,
+          size: 80,
+          trailLength: 50,
+          inertia: 0.5,
+          turbulence: 0.5,
+          drift: 0.3,
+          detail: 1,
+          grainIntensity: 0.05,
+          bloomStrength: 0.6,
+          bloomRadius: 1,
+          bloomThreshold: 0.025,
+          edgeIntensity: 0,
+          clickPuff: true,
+          intro: true,
+          theme: "dark",
+          mixBlendMode: undefined,
+          fadeDelayMs: undefined,
+          fadeDurationMs: undefined,
+          maxDevicePixelRatio: 2,
+          targetPixels: undefined,
+          zIndex: 10,
+        };
+
+        /* Public API: window.GhostCursor(options) -> { ok, destroy } */
+        window.GhostCursor = (options = {}) => {
+          const o = { ...DEFAULTS, ...options };
+          const light = o.theme === "light";
+          const reduced = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          const settings = {
+            color: parseColor(o.color).map((channel) => Math.pow(channel, 2.2)),
+            brightness: Math.max(0, o.brightness),
+            size: Math.max(8, o.size),
+            trail: clamp(o.trailLength, 1, 200),
+            inertia: clamp(o.inertia, 0, 0.99),
+            turbulence: clamp(o.turbulence, 0, 2),
+            drift: o.drift,
+            detail: clamp(o.detail, 0, 1),
+            grain: clamp(o.grainIntensity, 0, 1),
+            bloom: Math.max(0, o.bloomStrength),
+            bloomRadius: clamp(o.bloomRadius, 0, 3),
+            threshold: Math.max(0, o.bloomThreshold),
+            edge: clamp(o.edgeIntensity, 0, 1),
+            clickPuff: o.clickPuff,
+            intro: o.intro,
+            theme: light ? 1 : 0,
+            fadeDelay: Math.max(0, o.fadeDelayMs ?? 1000),
+            fadeDuration: Math.max(1, o.fadeDurationMs ?? 1500),
+            maxRatio: clamp(o.maxDevicePixelRatio, 0.25, 3),
+            budget: Math.max(5e4, o.targetPixels ?? 6e5),
+          };
+          const container = document.createElement("div");
+          container.className = "ghost-cursor";
+          container.style.zIndex = o.zIndex;
+          const canvas = document.createElement("canvas");
+          canvas.className = "ghost-cursor__canvas";
+          canvas.setAttribute("aria-hidden", "true");
+          canvas.style.mixBlendMode =
+            o.mixBlendMode ?? (light ? "normal" : "screen");
+          container.appendChild(canvas);
+          document.body.appendChild(container);
+
+          let dispose = null;
+          let generation = 0;
+          const start = () => {
+            dispose = mount(
+              container,
+              canvas,
+              settings,
+              reduced,
+              generation === 0,
+              () => {
+                if (dispose) dispose();
+                generation++;
+                start();
+              },
+            );
+          };
+          start();
+          if (!dispose) {
+            container.remove();
+            return { ok: false, destroy() {} };
+          }
+          return {
+            ok: true,
+            destroy() {
+              if (dispose) dispose();
+              container.remove();
+            },
+          };
+        };
+      })();
+    </script>
+
+    <!-- =======================
+GHOST CURSOR INIT
+======================= -->
+    <script>
+      /* Ghost cursor: skipped on touch (coarse pointer) devices. The native cursor is hidden only while the effect runs. */
+      (() => {
+        const root = document.documentElement;
+        if (
+          !window.GhostCursor ||
+          window.matchMedia("(pointer: coarse)").matches
+        )
+          return;
+
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const setHeight = () =>
+          root.style.setProperty(
+            "--ghost-h",
+            `${(innerHeight / innerWidth) * 100}vw`,
+          );
+        setHeight();
+        window.addEventListener("resize", setHeight);
+
+        const ghost = GhostCursor({
+          theme: "light",
+          color: "#7b2236",
+          size: 90,
+          trailLength: reduced ? 20 : 50,
+          turbulence: reduced ? 0.15 : 0.5,
+          drift: reduced ? 0.1 : 0.3,
+          targetPixels: 3.5e5,
+          maxDevicePixelRatio: 1.5,
+          zIndex: 9999,
+        });
+        if (!ghost.ok) return;
+
+        /* Park the canvas once the trail has faded so it costs nothing while idle */
+        const layer = document.querySelector(".ghost-cursor");
+        let idle = 0;
+        let park = setTimeout(
+          () => layer.classList.add("ghost-cursor--parked"),
+          5500,
+        );
+        const show = () => {
+          root.classList.add("ghost-active");
+          layer.classList.remove("ghost-cursor--parked");
+          clearTimeout(idle);
+          clearTimeout(park);
+          idle = setTimeout(() => root.classList.remove("ghost-active"), 1400);
+          park = setTimeout(
+            () => layer.classList.add("ghost-cursor--parked"),
+            3200,
+          );
+        };
+        window.addEventListener("pointermove", show, { passive: true });
+        window.addEventListener("pointerdown", show, { passive: true });
+        document
+          .querySelector(".ghost-cursor__canvas")
+          .addEventListener("webglcontextlost", () =>
+            root.classList.remove("ghost-active"),
+          );
+      })();
+    </script>
+    <!-- =======================
+GSAP SITE ANIMATIONS
+======================= -->
+    <script>
+      /* Guard: if GSAP cannot load, skip animations and leave all content visible */
+      if (!window.gsap || !window.ScrollTrigger) {
+        console.warn("GSAP failed to load: animations skipped.");
+      } else {
+        gsap.registerPlugin(ScrollTrigger);
+
+        /* Helpers: convert measured px into vw so tweens stay in vw */
+        const toVw = (px) => (px / window.innerWidth) * 100;
+        const maskX = (_, el) => `${toVw(el.parentElement.offsetWidth)}vw`;
+        const maskY = (_, el) => `${toVw(el.parentElement.offsetHeight)}vw`;
+        const clipClosed = (_, el) =>
+          `inset(0vw 0vw ${toVw(el.offsetHeight)}vw 0vw)`;
+        const clipOpen = "inset(0vw 0vw 0vw 0vw)";
+        const sectionScrub = (trigger, start, end) => ({
+          trigger,
+          start,
+          end,
+          scrub: 0.6,
+        });
+
+        /* Split a heading into masked words (reuses the .word / .word-inner mask pattern) */
+        const splitWords = (selector) => {
+          const el = document.querySelector(selector);
+          const words = el.textContent.trim().split(/\s+/);
+          el.setAttribute("aria-label", words.join(" "));
+          el.textContent = "";
+          words.forEach((word, i) => {
+            const outer = document.createElement("span");
+            const inner = document.createElement("span");
+            outer.className = "word";
+            inner.className = "word-inner";
+            outer.setAttribute("aria-hidden", "true");
+            inner.textContent = word;
+            outer.appendChild(inner);
+            el.append(outer, i < words.length - 1 ? " " : "");
+          });
+          return el.querySelectorAll(".word-inner");
+        };
+
+        const highlightWords = splitWords(".highlight-section h5");
+        const aboutWords = splitWords(".about-left h2");
+        const learnWords = splitWords(".learnmore-section h2");
+
+        const mm = gsap.matchMedia();
+
+        /* Motion levels: everyone gets reveals, "full" adds travel, zoom, loops and parallax */
+        mm.add(
+          {
+            full: "(prefers-reduced-motion: no-preference)",
+            reduced: "(prefers-reduced-motion: reduce)",
+            desktop: "(min-width: 769px)",
+          },
+          (ctx) => {
+            const { full, desktop } = ctx.conditions;
+            const move = (v) => (full ? v : "0vw");
+            const reveal = (tl, target, position) =>
+              full
+                ? tl.fromTo(
+                    target,
+                    { clipPath: clipClosed },
+                    { clipPath: clipOpen, duration: 1.3, ease: "expo.inOut" },
+                    position,
+                  )
+                : tl.fromTo(
+                    target,
+                    { opacity: 0 },
+                    { opacity: 1, duration: 0.8 },
+                    position,
+                  );
+
+            /* Hero intro timeline: absolute start times keep the whole sequence near 2.5s */
+            const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
+            intro
+              .from(
+                ".hero-top > *",
+                { y: move("-2vw"), opacity: 0, duration: 0.7, stagger: 0.08 },
+                0,
+              )
+              .from(
+                ".hero-section .line-inner",
+                {
+                  y: full ? maskY : "0vw",
+                  opacity: full ? 1 : 0,
+                  duration: 1,
+                  stagger: 0.1,
+                },
+                0.15,
+              )
+              .from(
+                ".hero-name p",
+                { y: move("1vw"), opacity: 0, duration: 0.7 },
+                0.8,
+              );
+            reveal(intro, ".hero-stage", 0.35);
+            intro
+              .from(
+                ".hero-info > *, .hero-visual figcaption",
+                { y: move("3vw"), opacity: 0, duration: 0.8, stagger: 0.1 },
+                0.8,
+              )
+              .from(
+                ".hero-marquee",
+                { y: move("6vw"), opacity: 0, duration: 0.8 },
+                1,
+              )
+              /* Hero visual: backdrop, editor, code lines, preview card, chips, then the connecting diagram */
+              .from(
+                ".hv-glow, .hv-ring",
+                { opacity: 0, scale: full ? 0.6 : 1, duration: 1.2 },
+                0.5,
+              )
+              .from(
+                ".hv-editor",
+                {
+                  y: move("3vw"),
+                  opacity: 0,
+                  scale: full ? 0.96 : 1,
+                  duration: 0.9,
+                },
+                0.7,
+              )
+              .from(
+                ".hv-line",
+                { opacity: 0, x: move("-1vw"), duration: 0.4, stagger: 0.1 },
+                1,
+              )
+              .from(
+                ".hv-preview",
+                { x: move("4vw"), y: move("3vw"), opacity: 0, duration: 0.9 },
+                1.1,
+              )
+              .from(
+                ".hv-chip",
+                {
+                  scale: full ? 0.4 : 1,
+                  opacity: 0,
+                  duration: 0.6,
+                  ease: "back.out(1.8)",
+                  stagger: 0.1,
+                },
+                1.3,
+              )
+              .from(
+                ".hv-path",
+                {
+                  strokeDashoffset: full ? 1 : 0,
+                  opacity: 0,
+                  duration: 0.9,
+                  ease: "power2.inOut",
+                  stagger: 0.12,
+                },
+                1.4,
+              )
+              .from(
+                ".hv-node, .hv-shape",
+                {
+                  scale: full ? 0 : 1,
+                  opacity: 0,
+                  duration: 0.6,
+                  ease: "back.out(2)",
+                  stagger: 0.08,
+                },
+                1.8,
+              );
+
+            /* Section reveal helpers: masked rise, fade-up, side slides (dir -1 = from left, 1 = from right) */
+            const scrollIn = (trigger, start = "top 85%") => ({
+              trigger,
+              start,
+              toggleActions: "play none none reverse",
+            });
+            const rise = (targets, trigger, vars = {}) =>
+              gsap.from(targets, {
+                y: full ? maskY : "0vw",
+                opacity: full ? 1 : 0,
+                duration: 1,
+                ease: "power4.out",
+                stagger: 0.05,
+                scrollTrigger: scrollIn(trigger),
+                ...vars,
+              });
+            const fadeUp = (targets, trigger, vars = {}) =>
+              gsap.from(targets, {
+                y: move("3vw"),
+                opacity: 0,
+                duration: 0.9,
+                ease: "power3.out",
+                stagger: 0.1,
+                scrollTrigger: scrollIn(trigger),
+                ...vars,
+              });
+            const slideIn = (targets, trigger, dir, vars = {}) =>
+              gsap.from(targets, {
+                x: move(`${dir * 10}vw`),
+                opacity: 0,
+                duration: 1.1,
+                ease: "power3.out",
+                stagger: 0.12,
+                scrollTrigger: scrollIn(trigger),
+                ...vars,
+              });
+            const wipe = (tl, target, dir, position) =>
+              full
+                ? tl.fromTo(
+                    target,
+                    {
+                      clipPath: (_, el) =>
+                        dir > 0
+                          ? `inset(0vw 0vw 0vw ${toVw(el.offsetWidth)}vw)`
+                          : `inset(0vw ${toVw(el.offsetWidth)}vw 0vw 0vw)`,
+                    },
+                    { clipPath: clipOpen, duration: 1.3, ease: "expo.inOut" },
+                    position,
+                  )
+                : tl.fromTo(
+                    target,
+                    { opacity: 0 },
+                    { opacity: 1, duration: 0.8 },
+                    position,
+                  );
+
+            /* Highlight section: words fill in as you scroll (scrubbed, so it reverses on scroll up) */
+            gsap.fromTo(
+              highlightWords,
+              { opacity: 0.12 },
+              {
+                opacity: 1,
+                stagger: 0.1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: ".highlight-section",
+                  start: "top 80%",
+                  end: "bottom 50%",
+                  scrub: true,
+                },
+              },
+            );
+
+            /* About section: copy from the left, stack rows from the right */
+            const aboutIn = scrollIn(".about-section", "top 75%");
+            rise(aboutWords, ".about-section", { scrollTrigger: aboutIn });
+            slideIn(".about-left p", ".about-section", -1, {
+              delay: 0.25,
+              scrollTrigger: aboutIn,
+            });
+            gsap.utils.toArray(".stack-row").forEach((row) => {
+              slideIn(row, row, 1, { scrollTrigger: scrollIn(row, "top 90%") });
+              fadeUp(row.querySelectorAll(".stack-item"), row, {
+                y: move("1.5vw"),
+                stagger: 0.07,
+                delay: 0.3,
+                scrollTrigger: scrollIn(row, "top 90%"),
+              });
+            });
+
+            /* Project section: title fades up (the slider handles its own entrance) */
+            fadeUp(".project-title h2", ".project-section", {
+              y: move("6vw"),
+              scrollTrigger: scrollIn(".project-section", "top 75%"),
+            });
+
+            /* Learn more section: words slide in from behind the right edge of their masks */
+            gsap.from(learnWords, {
+              x: full ? maskX : "0vw",
+              opacity: full ? 1 : 0,
+              duration: 1.1,
+              ease: "power4.out",
+              stagger: 0.08,
+              scrollTrigger: scrollIn(".learnmore-section", "top 85%"),
+            });
+
+            /* Footer: heading lines rise, left column fades up, contact block slides from the right */
+            const footerIn = scrollIn(".footer-section", "top 80%");
+            fadeUp(".footer-left > p", ".footer-section", {
+              scrollTrigger: footerIn,
+            });
+            rise(".footer-left h2 .line-inner", ".footer-section", {
+              stagger: 0.15,
+              delay: 0.1,
+              scrollTrigger: footerIn,
+            });
+            fadeUp(".footer-desc", ".footer-section", {
+              delay: 0.3,
+              scrollTrigger: footerIn,
+            });
+            gsap.from(".social-btn", {
+              scale: full ? 0.4 : 1,
+              opacity: 0,
+              duration: 0.7,
+              ease: "back.out(1.7)",
+              stagger: 0.1,
+              delay: 0.4,
+              scrollTrigger: footerIn,
+            });
+            slideIn(
+              ".drop .label, .drop .email, .mail-btn",
+              ".footer-section",
+              1,
+              { delay: 0.3, stagger: 0.12, scrollTrigger: footerIn },
+            );
+
+            /* Marquee: travel is scrubbed to vertical scroll (right to left going down) and wrapped so the loop never shows a gap */
+            const marqueeTrack = document.querySelector(".marquee-track");
+            let loopWidth = 100;
+            gsap.to(marqueeTrack, {
+              x: () => {
+                loopWidth = toVw(marqueeTrack.firstElementChild.offsetWidth);
+                return `${-toVw(document.documentElement.scrollHeight - window.innerHeight) * 1.4}vw`;
+              },
+              ease: "none",
+              modifiers: {
+                x: (x) => `${gsap.utils.wrap(-loopWidth, 0, parseFloat(x))}vw`,
+              },
+              scrollTrigger: {
+                trigger: document.body,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 0.6,
+                invalidateOnRefresh: true,
+              },
+            });
+
+            /* Services: heading lines rise, cards enter from alternating sides, copy and visual pieces stagger in */
+            const serviceCards = gsap.utils.toArray(".service");
+            const headIn = scrollIn(".services-head", "top 80%");
+            rise(".services-title .line-inner", ".services-head", {
+              stagger: 0.12,
+              scrollTrigger: headIn,
+            });
+            fadeUp(".services-lead", ".services-head", {
+              delay: 0.3,
+              scrollTrigger: headIn,
+            });
+            serviceCards.forEach((card, i) => {
+              const cardIn = scrollIn(card, "top 85%");
+              gsap.from(card, {
+                x: move(`${i % 2 ? 14 : -14}vw`),
+                opacity: 0,
+                duration: 1.1,
+                ease: "power3.out",
+                scrollTrigger: cardIn,
+              });
+              fadeUp(
+                card.querySelectorAll(
+                  ".svc-index, .svc-title, .svc-text, .svc-tags li",
+                ),
+                card,
+                {
+                  stagger: 0.08,
+                  delay: 0.25,
+                  scrollTrigger: scrollIn(card, "top 80%"),
+                },
+              );
+              gsap.from(card.querySelectorAll(".svc-stage > *"), {
+                y: move("3vw"),
+                opacity: 0,
+                duration: 0.8,
+                ease: "power3.out",
+                stagger: 0.07,
+                delay: 0.35,
+                scrollTrigger: scrollIn(card, "top 80%"),
+              });
+            });
+
+            /* Looping and scroll-linked motion: skipped for reduced-motion users */
+            if (full) {
+              /* Hero visual: floating elements start once the intro has finished, cursor blinks, ring turns with scroll */
+              gsap.utils.toArray(".hv-float").forEach((el, i) => {
+                gsap.to(el, {
+                  x: `${(i % 2 ? -1 : 1) * (0.3 + (i % 3) * 0.15)}vw`,
+                  y: `${(i % 3 ? -1 : 1) * (0.5 + (i % 4) * 0.2)}vw`,
+                  duration: 2.6 + (i % 4) * 0.6,
+                  ease: "sine.inOut",
+                  yoyo: true,
+                  repeat: -1,
+                  delay: 2.8 + i * 0.1,
+                });
+              });
+              gsap.to(".hv-cursor", {
+                opacity: 0,
+                duration: 0.5,
+                ease: "steps(1)",
+                yoyo: true,
+                repeat: -1,
+              });
+              gsap.to(".hv-ring", {
+                rotation: 180,
+                ease: "none",
+                scrollTrigger: sectionScrub(
+                  ".hero-section",
+                  "top top",
+                  "bottom top",
+                ),
+              });
+
+              /* Services: heading lines drift apart, small loops inside each visual */
+              const unit =
+                parseFloat(
+                  getComputedStyle(
+                    document.querySelector(".svc-visual"),
+                  ).getPropertyValue("--s"),
+                ) || 1;
+              gsap.fromTo(
+                ".services-title .line:nth-child(1)",
+                { x: "-3vw" },
+                {
+                  x: "3vw",
+                  ease: "none",
+                  scrollTrigger: {
+                    ...sectionScrub(
+                      ".services-head",
+                      "top bottom",
+                      "bottom top",
+                    ),
+                    scrub: 1,
+                  },
+                },
+              );
+              gsap.fromTo(
+                ".services-title .line:nth-child(2)",
+                { x: "3vw" },
+                {
+                  x: "-3vw",
+                  ease: "none",
+                  scrollTrigger: {
+                    ...sectionScrub(
+                      ".services-head",
+                      "top bottom",
+                      "bottom top",
+                    ),
+                    scrub: 1,
+                  },
+                },
+              );
+              gsap.to(".fx-pointer", {
+                x: `${6 * unit}vw`,
+                y: `${3 * unit}vw`,
+                duration: 1.8,
+                ease: "sine.inOut",
+                yoyo: true,
+                repeat: -1,
+              });
+              gsap.fromTo(
+                ".fx-ripple",
+                { scale: 0.4, opacity: 0.9 },
+                {
+                  scale: 1.6,
+                  opacity: 0,
+                  duration: 1.2,
+                  repeat: -1,
+                  repeatDelay: 0.6,
+                  ease: "power2.out",
+                },
+              );
+              gsap.fromTo(
+                ".bx-packet",
+                { y: "0vw", opacity: 1 },
+                {
+                  y: `${14 * unit}vw`,
+                  opacity: 0.2,
+                  duration: 1.6,
+                  ease: "none",
+                  repeat: -1,
+                },
+              );
+              gsap.fromTo(
+                ".cy-scan",
+                { y: "0vw" },
+                {
+                  y: `${17 * unit}vw`,
+                  duration: 2.2,
+                  ease: "sine.inOut",
+                  yoyo: true,
+                  repeat: -1,
+                },
+              );
+            }
+
+            /* Parallax depth: desktop and tablet only, for mobile performance */
+            if (full && desktop) {
+              const heroScrub = sectionScrub(
+                ".hero-section",
+                "top top",
+                "bottom top",
+              );
+              gsap.to(".hero-title", {
+                y: "-4vw",
+                ease: "none",
+                scrollTrigger: heroScrub,
+              });
+              gsap.to(".hero-details", {
+                y: "-2vw",
+                ease: "none",
+                scrollTrigger: heroScrub,
+              });
+              gsap.to(".hero-stage", {
+                y: "-3vw",
+                ease: "none",
+                scrollTrigger: heroScrub,
+              });
+            }
+
+            /* Desktop depth for the later sections + magnetic buttons (not on touch devices) */
+            const cleanups = [];
+            if (full && desktop) {
+              gsap.fromTo(
+                ".project-title h2",
+                { x: "-6vw" },
+                {
+                  x: "6vw",
+                  ease: "none",
+                  scrollTrigger: sectionScrub(
+                    ".project-section",
+                    "top bottom",
+                    "bottom top",
+                  ),
+                },
+              );
+              gsap.from(".footer-content", {
+                y: "6vw",
+                ease: "none",
+                scrollTrigger: sectionScrub(
+                  ".footer-section",
+                  "top bottom",
+                  "top 30%",
+                ),
+              });
+
+              /* Desktop depth: earlier service cards recede as the next one stacks over them, about columns drift apart */
+              serviceCards.slice(0, -1).forEach((card, i) => {
+                gsap.to(card, {
+                  scale: 0.94,
+                  filter: "brightness(0.88)",
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: serviceCards[i + 1],
+                    start: "top 75%",
+                    end: "top 15%",
+                    scrub: true,
+                  },
+                });
+              });
+              gsap.to(".about-left", {
+                y: "-3vw",
+                ease: "none",
+                scrollTrigger: sectionScrub(
+                  ".about-section",
+                  "top bottom",
+                  "bottom top",
+                ),
+              });
+              gsap.to(".about-right", {
+                y: "3vw",
+                ease: "none",
+                scrollTrigger: sectionScrub(
+                  ".about-section",
+                  "top bottom",
+                  "bottom top",
+                ),
+              });
+
+              /* Service visuals tilt toward the pointer */
+              if (!window.matchMedia("(pointer: coarse)").matches) {
+                document.querySelectorAll("[data-tilt]").forEach((el) => {
+                  const stage = el.querySelector(".svc-stage");
+                  const tilt = (e) => {
+                    const r = el.getBoundingClientRect();
+                    const nx = (e.clientX - r.left) / r.width - 0.5;
+                    const ny = (e.clientY - r.top) / r.height - 0.5;
+                    gsap.to(stage, {
+                      rotationY: nx * 8,
+                      rotationX: -ny * 8,
+                      transformPerspective: 900,
+                      duration: 0.6,
+                      ease: "power3.out",
+                      overwrite: "auto",
+                    });
+                  };
+                  const rest = () =>
+                    gsap.to(stage, {
+                      rotationY: 0,
+                      rotationX: 0,
+                      duration: 0.8,
+                      ease: "power3.out",
+                      overwrite: "auto",
+                    });
+                  el.addEventListener("pointermove", tilt);
+                  el.addEventListener("pointerleave", rest);
+                  cleanups.push(() => {
+                    el.removeEventListener("pointermove", tilt);
+                    el.removeEventListener("pointerleave", rest);
+                  });
+                });
+              }
+
+              if (!window.matchMedia("(pointer: coarse)").matches) {
+                /* Hero visual: three depth layers follow the mouse, chips and preview scale on hover */
+                const hero = document.querySelector(".hero-section");
+                const layers = [
+                  [".hv-layer--back", 0.6],
+                  [".hv-layer--mid", 1.2],
+                  [".hv-layer--front", 2],
+                ];
+                const onMove = (e) => {
+                  const nx = e.clientX / window.innerWidth - 0.5;
+                  const ny = e.clientY / window.innerHeight - 0.5;
+                  layers.forEach(([sel, depth]) =>
+                    gsap.to(sel, {
+                      x: `${nx * depth}vw`,
+                      y: `${ny * depth}vw`,
+                      duration: 0.9,
+                      ease: "power3.out",
+                      overwrite: "auto",
+                    }),
+                  );
+                };
+                hero.addEventListener("pointermove", onMove);
+                cleanups.push(() =>
+                  hero.removeEventListener("pointermove", onMove),
+                );
+                document.querySelectorAll("[data-hover]").forEach((el) => {
+                  const on = () =>
+                    gsap.to(el, {
+                      scale: 1.08,
+                      duration: 0.35,
+                      ease: "power3.out",
+                    });
+                  const off = () =>
+                    gsap.to(el, {
+                      scale: 1,
+                      duration: 0.5,
+                      ease: "power3.out",
+                    });
+                  el.addEventListener("pointerenter", on);
+                  el.addEventListener("pointerleave", off);
+                  cleanups.push(() => {
+                    el.removeEventListener("pointerenter", on);
+                    el.removeEventListener("pointerleave", off);
+                  });
+                });
+
+                document
+                  .querySelectorAll(".mail-btn, .social-btn")
+                  .forEach((btn) => {
+                    const move = (e) => {
+                      const r = btn.getBoundingClientRect();
+                      gsap.to(btn, {
+                        x: `${toVw(e.clientX - (r.left + r.width / 2)) * 0.25}vw`,
+                        y: `${toVw(e.clientY - (r.top + r.height / 2)) * 0.25}vw`,
+                        duration: 0.4,
+                        ease: "power3.out",
+                        overwrite: "auto",
+                      });
+                    };
+                    const reset = () =>
+                      gsap.to(btn, {
+                        x: "0vw",
+                        y: "0vw",
+                        duration: 0.8,
+                        ease: "elastic.out(1, 0.4)",
+                        overwrite: "auto",
+                      });
+                    btn.addEventListener("pointermove", move);
+                    btn.addEventListener("pointerleave", reset);
+                    cleanups.push(() => {
+                      btn.removeEventListener("pointermove", move);
+                      btn.removeEventListener("pointerleave", reset);
+                    });
+                  });
+              }
+            }
+
+            return () => cleanups.forEach((fn) => fn());
+          },
+        );
+
+        /* Editor status bar: the current "file" and line follow the scroll position; the gutter numbers scroll with the page */
+        const statusFiles = [
+          [".hero-section", "hero.tsx"],
+          [".services-section", "services.tsx"],
+          [".highlight-section", "statement.md"],
+          [".about-section", "about.tsx"],
+          [".project-section", "projects.tsx"],
+          [".certs-section", "certs.log"],
+          [".learnmore-section", "contact.tsx"],
+          [".footer-section", "contact.tsx"],
+        ];
+        const fileEl = document.getElementById("devFile");
+        const lineEl = document.getElementById("devLn");
+        statusFiles.forEach(([selector, name]) =>
+          ScrollTrigger.create({
+            trigger: selector,
+            start: "top 55%",
+            end: "bottom 55%",
+            onToggle: (self) => self.isActive && (fileEl.textContent = name),
+          }),
+        );
+        ScrollTrigger.create({
+          trigger: document.body,
+          start: "top top",
+          end: "bottom bottom",
+          onUpdate: (self) =>
+            (lineEl.textContent = `Ln ${Math.round(self.progress * 240) + 1}`),
+        });
+        gsap.to(".dev-gutter__list", {
+          y: "-70vw",
+          ease: "none",
+          scrollTrigger: {
+            trigger: document.body,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: true,
+          },
+        });
+
+        /* Re-measure once images and fonts have settled */
+        document.fonts.ready.then(() => ScrollTrigger.refresh());
+        window.addEventListener("load", () => ScrollTrigger.refresh());
+      }
+    </script>
+    <script>
+      /* Certifications: data from the resume site. Images open in a dialog. */
+      (() => {
+        const CERT_IMG = "assets/certs/";
+        const certs = [
+          {
+            cat: "programming",
+            name: "ASP.NET Core",
+            issuer: "SimpliLearn",
+            date: "Sep 2026",
+            img: "ASP.netcert.png",
+          },
+          {
+            cat: "programming",
+            name: "Python Programming Language",
+            issuer: "HRD Corp",
+            date: "Aug 2026",
+            img: "Pyhtoncert.png",
+          },
+          {
+            cat: "programming",
+            name: "Git & GitHub",
+            issuer: "SimpliLearn",
+            date: "Aug 2026",
+            img: "Git_cert.png",
+          },
+          {
+            cat: "programming",
+            name: "Flutter",
+            issuer: "SimpliLearn",
+            date: "Aug 2026",
+            img: "Flutter_cert.png",
+          },
+          {
+            cat: "security",
+            name: "Introduction to Cybersecurity",
+            issuer: "Cisco Networking Academy",
+            date: "Sep 2026",
+            img: "IOC.png",
+          },
+          {
+            cat: "ai",
+            name: "Agentic AI for All",
+            issuer: "Ministry of Digital (Rakyat Digital)",
+            date: "Aug 2026",
+            img: "AIcert1.png",
+          },
+          {
+            cat: "ai",
+            name: "Cloud untuk Rakyat",
+            issuer: "Ministry of Digital (Rakyat Digital)",
+            date: "Aug 2026",
+            img: "AIcert2.png",
+          },
+          {
+            cat: "ai",
+            name: "CyberSAFE untuk Rakyat",
+            issuer: "Ministry of Digital (Rakyat Digital)",
+            date: "Aug 2026",
+            img: "AIcert3.png",
+          },
+          {
+            cat: "ai",
+            name: "Introduction to Generative AI",
+            issuer: "Ministry of Digital (Rakyat Digital)",
+            date: "Aug 2026",
+            img: "AIcert4.png",
+          },
+          {
+            cat: "ai",
+            name: "AI Safety",
+            issuer: "Ministry of Digital (Rakyat Digital)",
+            date: "Aug 2026",
+            img: "AIcert5.png",
+          },
+        ];
+        const cats = [
+          { key: "all", label: "All" },
+          { key: "programming", label: "Programming" },
+          { key: "security", label: "Cyber security" },
+          { key: "ai", label: "AI & digital" },
+        ];
+
+        const grid = document.getElementById("certGrid");
+        const view = document.getElementById("certView");
+        const viewImg = view.querySelector("img");
+
+        grid.innerHTML = cats
+          .filter((g) => g.key !== "all")
+          .map((g) => {
+            const rows = certs
+              .map((c, i) => ({ c, i }))
+              .filter(({ c }) => c.cat === g.key);
+            return `
+              <section class="cgroup" aria-label="${g.label} certificates">
+                <h4 class="cgroup__head">${g.label}<b>${String(rows.length).padStart(2, "0")}</b></h4>
+                <ul>${rows
+                  .map(
+                    ({ c, i }) => `
+                  <li>
+                    <button type="button" class="crow" data-cert="${i}" aria-label="View certificate: ${c.name}, ${c.issuer}, ${c.date}">
+                      <img src="${CERT_IMG}${c.img}" alt="" loading="lazy" />
+                      <span class="crow__text">
+                        <span class="crow__name">${c.name}</span>
+                        <span class="crow__issuer">${c.issuer}</span>
+                      </span>
+                      <span class="crow__date">${c.date}</span>
+                    </button>
+                  </li>`,
+                  )
+                  .join("")}</ul>
+              </section>`;
+          })
+          .join("");
+
+        grid.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-cert]");
+          if (!btn) return;
+          const c = certs[btn.dataset.cert];
+          viewImg.src = CERT_IMG + c.img;
+          viewImg.alt = `${c.name} certificate from ${c.issuer}`;
+          view.querySelector("b").textContent = c.name;
+          view.querySelector("span").textContent = `${c.issuer} · ${c.date}`;
+          view.showModal();
+        });
+
+        view
+          .querySelector(".cert-view__close")
+          .addEventListener("click", () => view.close());
+        /* click on the backdrop closes it */
+        view.addEventListener("click", (e) => {
+          if (e.target === view) view.close();
+        });
+      })();
+    </script>
+  </body>
+</html>
