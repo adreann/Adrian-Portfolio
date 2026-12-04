@@ -2703,7 +2703,7 @@ HERO VISUAL
                   >
                   <span class="hv-line">
                     <span class="p">projects</span>:
-                    <span class="k">7</span>,</span
+                    <span class="k">8</span>,</span
                   >
                   <span class="hv-line">
                     <span class="p">certificates</span>:
@@ -3321,6 +3321,19 @@ PROJECTS SLIDER SCRIPT
         const IMG = "assets/projects/";
         const projects = [
           {
+            short: "Finance",
+            title: "Finance Tracker",
+            cat: "Web app",
+            label: "dashboard.html",
+            tone: "surface",
+            features: ["Budgets", "Debts", "Monthly review"],
+            desc: "A private, local-first money tracker: log spending and savings, plan monthly budget envelopes, follow debts with overdue alerts and compare months, all saved in the browser with no account. Scroll and text animations built with GSAP.",
+            tags: ["HTML", "CSS", "JavaScript", "GSAP", "ScrollTrigger"],
+            images: ["finance-dashboard.png", "finance-home.png", "finance-debts.png", "finance-budgets.png", "finance-dark.png"],
+            live: "https://adreann.github.io/finance-tracker/",
+            repo: "https://github.com/adreann/finance-tracker",
+          },
+          {
             short: "Aim Training",
             title: "Free Aim Training",
             cat: "Web app",
@@ -3414,6 +3427,10 @@ PROJECTS SLIDER SCRIPT
         /* Cover photos: stock images that set the scene for each project.
            The real screenshots only open in the gallery. */
         const COVERS = [
+          {
+            id: "1554224155-6726b3ff858f",
+            alt: "Hands sorting bills next to a phone calculator",
+          },
           {
             id: "1542751371-adc38448a05e",
             alt: "A player in a headset at a gaming PC",
@@ -3532,8 +3549,19 @@ PROJECTS SLIDER SCRIPT
             </div>
           </article>`;
 
+        /* One slot per project: extra projects wait in hidden slots on the right */
+        const fill = (slots) =>
+          slots.concat(
+            Array.from({ length: Math.max(0, N - slots.length) }, () => ({
+              ...slots[slots.length - 1],
+              w: 0,
+              hide: true,
+              peek: false,
+            })),
+          );
+
         const layout = () => {
-          const slots = narrowMq.matches ? NARROW : midMq.matches ? MID : WIDE;
+          const slots = fill(narrowMq.matches ? NARROW : midMq.matches ? MID : WIDE);
           const u =
             parseFloat(getComputedStyle(root).getPropertyValue("--u")) || 1;
           const avail = (box.clientWidth / window.innerWidth) * 100;
