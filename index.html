@@ -2703,7 +2703,7 @@ HERO VISUAL
                   >
                   <span class="hv-line">
                     <span class="p">projects</span>:
-                    <span class="k">11</span>,</span
+                    <span class="k">12</span>,</span
                   >
                   <span class="hv-line">
                     <span class="p">certificates</span>:
@@ -3321,6 +3321,19 @@ PROJECTS SLIDER SCRIPT
         const IMG = "assets/projects/";
         const projects = [
           {
+            short: "Site Doctor",
+            title: "Site Doctor",
+            cat: "AI web tool",
+            label: "server.py",
+            tone: "ink",
+            features: ["17 automated checks", "AI plain-English fixes", "Live usage stats"],
+            desc: "A free website check-up for Malaysian small businesses, built as a lead magnet for my studio. Paste an address and a Python server runs 17 checks, scores the site on a red, yellow or green warning sign and turns every problem into a plain-English to-do list rewritten by Google Gemini, with guardrails so the AI can't invent anything. Help requests and usage stats land in a Google Sheet, and the whole thing runs free on Render.",
+            tags: ["Python", "JavaScript", "Gemini API", "Google Apps Script", "Render"],
+            images: ["site-doctor-desktop.png", "site-doctor-mobile.png"],
+            live: "https://site-doctor-aouh.onrender.com/",
+            repo: "https://github.com/adreann/site-doctor",
+          },
+          {
             short: "ADIM Studio",
             title: "ADIM Studio Website",
             cat: "Business website",
@@ -3466,6 +3479,10 @@ PROJECTS SLIDER SCRIPT
         /* Cover photos: stock images that set the scene for each project.
            The real screenshots only open in the gallery. */
         const COVERS = [
+          {
+            id: "1576091160550-2173dba999ef",
+            alt: "A stethoscope lying beside a laptop keyboard",
+          },
           {
             id: "1497366216548-37526070297c",
             alt: "A bright, modern studio workspace",
