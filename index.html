@@ -9,14 +9,32 @@
       name="description"
       content="Portfolio of Muhammad Aqiff Adrian, a Software Engineer in Selangor, Malaysia, building web, desktop and Android apps with PHP, JavaScript, MySQL, C# and Kotlin."
     />
+    <!-- External styles load without blocking the first paint, so the loading
+         screen shows at once even when these servers are slow or down -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&family=Schibsted+Grotesk:wght@800;900&display=swap"
+      id="siteFonts"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&family=Schibsted+Grotesk:wght@800;900&display=swap"
+      media="print"
+      onload="this.media = 'all'"
     />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      media="print"
+      onload="this.media = 'all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&family=Schibsted+Grotesk:wght@800;900&display=swap"
+      />
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      />
+    </noscript>
 
     <style>
       /* ================================
@@ -58,6 +76,16 @@
           "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
         --muted: #5d675f;
         --ink-deep: #131915;
+
+        /* Loading screen: lamplight on cream */
+        --warm-bg: #f3e6d6;
+        --warm-glow: #ffd9a3;
+        --warm-ink: #4a2a20;
+        --warm-clay: #e0c6ae; /* the name before it is lit */
+        --fs-load: 15vw;
+
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-load: cubic-bezier(0.3, 0, 0.2, 1);
       }
 
       @media (max-width: 1024px) {
@@ -75,6 +103,7 @@
           --fs-name: 12vw;
           --fs-svc: 13vw;
           --fs-cta: 13.5vw;
+          --fs-load: 20vw;
           --btn: 11vw;
         }
       }
@@ -126,6 +155,147 @@
         line-height: 0.9;
         letter-spacing: calc(var(--fs-hero) * -0.053);
         color: var(--ink-deep);
+      }
+
+      /* ================================
+         LOADING SCREEN
+         The name warms from clay to red as the page loads, then travels to
+         its place in the hero while the cream dissolves into the page. The
+         two fonts hold only the letters used here, so the text never swaps.
+      ================================ */
+      @font-face {
+        font-family: "Loader Display";
+        font-weight: 900;
+        src: url("data:font/woff2;base64,d09GMgABAAAAAAQAABAAAAAACAgAAAOlAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgVQcKAZgP1NUQVREAFwRCAqCbIIfCxAAATYCJAMcBCAFhSQHIAwHG5kGyAQCwDMvKvgelIl+iG0Gg/lrv1XR6RqaR0JjqGkN2f8wX+DMLCTxZKHRTsTjtWvVH7JpdPPZ2G+PANiQ0iICD4p/E7BQjCqIzVq088eRHqNlUhHkLu5/Rau0BFcmppi658uYMSGiYUFAhBzU6t/QhSYoQHFHfzXRBmX0/1hgbiv6j/ci/IQkD1LqXlwdyIhlNolfWFidSH78aoSIvCAKj+t3tmMoQQm1F+HcW6JpqVJMGjrtIKWqfA6Yvbx1gr/kWCpfJFV2olif/AlNmvjDQVS6GC/++0j1MR8Xa6kw5YcdaykLAXUDBBUBPr6sWGmPpGRtbgemaDHpghEBH+RtRQUT6xfcBgSDNPScEA0SnPQhoUamFTjI7m9ApTHNaE0HumxpZH5f/bl+UN+v79a361uYERZBSug4WTCKZMNyqzzAP6qXX16AXzwnRH8ysmyUrWabzSybhT7evXp7mj2EPs5ett49QyVP0drHOe7RLQbefGgLtY6TBl2/brFYJatikTxFi2xte2kv/z72Xo7eQb2sfTwniIMdNtmeak/pbR9zQxh03WKjCX7dlIW1H8bWu1uPvl2hYwsrFVq2cLfv0iW+Q5eUbttCbEE/9v0DjG2Xz2308uXcRm2XG59G7HK5enddsqRr7134h5x/fz6khk+73bNLkerGyQqKfTjKwo5FFcdcA4pv9X/Y7fv3tatW/N72yYcPTK4zJKJzm47NGjXu2qxjK47jwDyzvetlb4ty1vtmkk6p9P4Ez3bcrg9Lrr/2v/y/k3lqm9cIYDgsCmAXo+A88f/L/36Up/beS0ZUQ4YS9CMMxegn3cffEEs/5T79hOQJCzMSj5EIjDD2JLQ2pkvyQ8qdFpqliM5VEPxoROccgok2STTi5HS53aRQh/EmA+WINTqoQTlJmMavMhUGLMA6CEZsWGhuEsjTv20WGcSQSWs0YkgnhTiakK6fF0caQSSQQhLJaG5PjWzc1KGisJubOFykkI3G8Ao6oj8unQpk4SKJinSkBe3oShzJpBCLG40E4mmJiyxqs5s0yk8kDwQXiZ5ZZKJSmQosryTY1yWJRDSyeDprG0YlKlB7axWqE9GLN2FWzp+6k8q7iCS65edygWZTRUe1bVOyyKYXDgylr6RShUpUoSoq/iSTgErOeXnolJenQhwB0ZhumBM0uZudvRT+IomU1rbdiKUCcSfJTmWUacYszy9P0tRQ+svC8k76eeZitd4p6MM2yuMAAA==") format("woff2");
+      }
+
+      @font-face {
+        font-family: "Loader Mono";
+        src: url("data:font/woff2;base64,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") format("woff2");
+      }
+
+      .is-loading {
+        scrollbar-color: var(--warm-clay) var(--warm-bg);
+      }
+
+      .loader {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: grid;
+        place-content: center;
+        color: var(--warm-ink);
+        cursor: progress;
+      }
+
+      .loader[hidden] {
+        display: none;
+      }
+
+      .loader__bg {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        overflow: hidden;
+        background: var(--warm-bg);
+        transition: opacity 0.7s ease;
+      }
+
+      /* Lamplight behind the name: brightens with progress, breathes slowly */
+      .loader__glow {
+        width: calc(var(--fs-load) * 6);
+        height: calc(var(--fs-load) * 6);
+        background: radial-gradient(
+          closest-side,
+          var(--warm-glow),
+          transparent
+        );
+        opacity: calc(0.25 + var(--p, 0) * 0.6);
+        transition: opacity 0.6s ease;
+        animation: loader-breathe 3.2s ease-in-out infinite alternate;
+      }
+
+      @keyframes loader-breathe {
+        to {
+          transform: scale(1.12);
+        }
+      }
+
+      .loader__stage {
+        position: relative;
+        display: grid;
+        gap: calc(var(--u) * 2);
+      }
+
+      .loader__mark {
+        position: relative;
+        font-family: "Loader Display", var(--font-display);
+        font-size: var(--fs-load);
+        font-weight: 900;
+        line-height: calc(var(--fs-load) * 0.9);
+        letter-spacing: calc(var(--fs-load) * -0.02);
+        color: var(--warm-clay);
+        white-space: nowrap;
+        transform-origin: 0 0;
+      }
+
+      /* The red copy sits in a window that slides across; its letters slide
+         back by the same amount, so only the edge of the light moves. */
+      .loader__fill {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        color: var(--accent);
+        transform: translateX(calc((var(--p, 0) - 1) * 100%));
+        transition: transform 0.6s var(--ease-load);
+      }
+
+      .loader__ink {
+        display: block;
+        transform: translateX(calc((1 - var(--p, 0)) * 100%));
+        transition: transform 0.6s var(--ease-load);
+      }
+
+      .loader__caption {
+        display: flex;
+        justify-content: space-between;
+        gap: calc(var(--u) * 2);
+        font-family: "Loader Mono", var(--font-mono);
+        font-size: calc(var(--u) * 1.2);
+        line-height: calc(var(--u) * 1.8);
+        text-transform: none;
+        font-variant-numeric: tabular-nums;
+        transition: opacity 0.25s ease;
+      }
+
+      .loader.is-leaving .loader__bg {
+        opacity: 0;
+      }
+
+      .loader.is-leaving .loader__caption {
+        opacity: 0;
+      }
+
+      .loader.is-leaving .loader__word {
+        opacity: 0;
+      }
+
+      /* No flight (reduced motion, or the hero is off screen): just fade */
+      .loader.is-fading {
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      /* The hero's own name waits until the travelling one lands on it */
+      .is-landing .hero-mark {
+        visibility: hidden;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .loader__glow {
+          animation: none;
+        }
       }
 
       /* ================================
@@ -656,7 +826,7 @@
          ABOUT
       ================================ */
       .about-section {
-        padding: 8vw 0 8vw 3vw;
+        padding: 8vw 3vw;
       }
 
       .about-content {
@@ -696,9 +866,9 @@
 
       .stack-row {
         display: grid;
-        grid-template-columns: calc(var(--u) * 14) 1fr;
-        align-items: center;
-        gap: 5vw;
+        grid-template-columns: calc(var(--u) * 11.5) 1fr;
+        align-items: start;
+        gap: 3vw;
       }
 
       .stack-label {
@@ -1287,7 +1457,17 @@
           transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
           clip-path 0.7s cubic-bezier(0.16, 1, 0.3, 1),
           opacity 0.4s ease,
+          scale 0.4s var(--ease-out),
+          filter 0.3s ease,
           box-shadow 0.4s ease;
+      }
+
+      .pcard:hover {
+        scale: 1.015;
+      }
+
+      .pcard:active {
+        scale: 0.99;
       }
 
       .pcard--ink {
@@ -1300,7 +1480,6 @@
       }
 
       .pcard.is-active {
-        cursor: default;
         box-shadow: inset 0 0 0 calc(var(--u) * 0.15) var(--accent);
       }
 
@@ -1309,8 +1488,8 @@
       }
 
       .pcard:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: -4px;
+        outline: calc(var(--u) * 0.2) solid var(--accent);
+        outline-offset: calc(var(--u) * -0.4);
       }
 
       .pcard.is-peek .pcard__face {
@@ -1630,6 +1809,7 @@
 
       @media (prefers-reduced-motion: reduce) {
         .pcard {
+          scale: none !important;
           transition: opacity 0.2s ease;
         }
       }
@@ -2238,9 +2418,13 @@
           width: 88vw;
         }
 
+        .about-desc {
+          gap: 8vw;
+        }
+
         .stack-row {
           grid-template-columns: 1fr;
-          gap: 2vw;
+          gap: 4vw;
         }
 
         .footer-content {
@@ -2582,6 +2766,48 @@
         letter-spacing: calc(var(--u) * -0.1);
       }
 
+      /* Says how to open the card: on hover or focus, always on touch */
+      .pv-cover__open {
+        position: absolute;
+        top: calc(var(--u) * 0.7);
+        right: calc(var(--u) * 0.8);
+        z-index: 1;
+        display: none;
+        padding: calc(var(--u) * 0.35) calc(var(--u) * 0.8);
+        border-radius: calc(var(--u) * 0.2);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: calc(var(--u) * 0.85);
+        line-height: calc(var(--u) * 1.2);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+
+      .pcard.is-active .pv-cover__open {
+        display: block;
+      }
+
+      .pcard:hover .pv-cover__open {
+        opacity: 1;
+      }
+
+      .pcard:focus-visible .pv-cover__open {
+        opacity: 1;
+      }
+
+      @media (hover: none) {
+        .pv-cover__open {
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .pv-cover__open {
+          font-size: calc(var(--u) * 1);
+          line-height: calc(var(--u) * 1.4);
+        }
+      }
+
       .pcard:not(.is-active) .pv-cover__n {
         font-size: calc(var(--u) * 2);
       }
@@ -2618,6 +2844,140 @@
   </head>
 
   <body>
+    <!-- LOADING SCREEN (hidden without JavaScript) -->
+    <div class="loader" id="loader" hidden>
+      <div class="loader__bg"><div class="loader__glow"></div></div>
+      <div class="loader__stage">
+        <div class="loader__mark" aria-hidden="true">
+          <span class="loader__word">Adrian</span>
+          <span class="loader__fill"><span class="loader__ink">Adrian</span></span>
+        </div>
+        <p class="loader__caption">
+          <span class="loader__note" role="status"></span>
+          <span class="loader__pct" aria-hidden="true">0%</span>
+        </p>
+      </div>
+    </div>
+    <script>
+      /* Runs before the rest of the page is parsed. siteReady resolves when the
+         hero intro may start; .is-loading is on <html> until then. */
+      window.siteReady = (() => {
+        const FLIGHT_MS = 900;
+        const FONTS_MAX = 3000; /* then fallback fonts are good enough */
+        const SLOW_MS = 3500;
+        const MAX = 8000; /* never hold a visitor longer than this */
+
+        const root = document.documentElement;
+        const loader = document.getElementById("loader");
+        const mark = loader.querySelector(".loader__mark");
+        const fill = loader.querySelector(".loader__fill");
+        const note = loader.querySelector(".loader__note");
+        const pct = loader.querySelector(".loader__pct");
+        const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+        /* Follows the real animation; the timer covers paused background tabs */
+        const played = (animations, limit) =>
+          Promise.race([
+            Promise.allSettled(animations.map((a) => a.finished)),
+            wait(limit),
+          ]);
+
+        const hour = new Date().getHours();
+        const time = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
+        note.textContent = `Good ${time}, come on in`;
+        root.classList.add("is-loading");
+        loader.hidden = false;
+        /* hold the page still, so the name lands where it was measured */
+        ["wheel", "touchmove"].forEach((type) =>
+          loader.addEventListener(type, (e) => e.preventDefault(), {
+            passive: false,
+          }),
+        );
+
+        /* The number is read from the moving fill, so the two always agree */
+        const count = () => {
+          if (loader.classList.contains("is-leaving")) return;
+          const x = new DOMMatrixReadOnly(getComputedStyle(fill).transform).m41;
+          pct.textContent = `${Math.round((1 + x / fill.offsetWidth) * 100)}%`;
+          requestAnimationFrame(count);
+        };
+        const progress = (p) => loader.style.setProperty("--p", p);
+        count();
+        progress(0.2);
+
+        /* What the first screen needs: its fonts, and the page with its scripts */
+        const sheet = document.getElementById("siteFonts");
+        const fonts = new Promise((done, fail) => {
+          if (sheet.sheet) return done();
+          sheet.addEventListener("load", done);
+          sheet.addEventListener("error", fail);
+        }).then(() =>
+          Promise.all([
+            document.fonts.load('900 1em "Schibsted Grotesk"'),
+            document.fonts.load('400 1em "Spline Sans Mono"'),
+          ]),
+        );
+        const page = new Promise((done) =>
+          document.addEventListener("DOMContentLoaded", done, { once: true }),
+        );
+        const tasks = [Promise.race([fonts, wait(FONTS_MAX)]), page];
+        let finished = 0;
+        const ready = Promise.all(
+          tasks.map((task) =>
+            task
+              .catch(() => {}) /* a failed file must not trap the visitor */
+              .then(() => progress(0.2 + (0.8 * ++finished) / tasks.length)),
+          ),
+        );
+        const slow = setTimeout(() => {
+          note.textContent = "Still warming up, almost there";
+        }, SLOW_MS);
+
+        /* Move the name onto the hero's own, when that is on screen */
+        const fly = () => {
+          const target = document.querySelector(".hero-mark");
+          const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!target || still) return null;
+          const from = mark.getBoundingClientRect();
+          const to = target.getBoundingClientRect();
+          if (to.top < 0 || to.bottom > innerHeight) return null;
+          const size = (el) => parseFloat(getComputedStyle(el).fontSize);
+          const vw = (px) => `${(px / innerWidth) * 100}vw`;
+          root.classList.add("is-landing");
+          return mark.animate(
+            {
+              transform: [
+                "none",
+                `translate(${vw(to.left - from.left)}, ${vw(to.top - from.top)}) scale(${size(target) / size(mark)})`,
+              ],
+            },
+            {
+              duration: FLIGHT_MS,
+              easing: "cubic-bezier(0.7, 0, 0.15, 1)",
+              fill: "forwards",
+            },
+          );
+        };
+
+        return Promise.race([ready, wait(MAX)])
+          .then(() => {
+            clearTimeout(slow);
+            progress(1);
+            return played(fill.getAnimations(), 1500);
+          })
+          .then(() => {
+            pct.textContent = "100%";
+            const flight = fly();
+            loader.classList.add(flight ? "is-leaving" : "is-fading");
+            root.classList.remove("is-loading");
+            played(flight ? [flight] : loader.getAnimations(), 2000).then(() => {
+              loader.remove();
+              root.classList.remove("is-landing");
+            });
+            return wait(250);
+          });
+      })();
+    </script>
+
     <!-- =======================
 DEV BACKGROUND
 ======================= -->
@@ -2647,7 +3007,9 @@ DEV BACKGROUND
           <div class="hero-details">
             <div class="hero-name">
               <h2>
-                <span class="line"><span class="line-inner">Adrian</span></span>
+                <span class="line"
+                  ><span class="line-inner hero-mark">Adrian</span></span
+                >
               </h2>
               <p>2026 Portfolio</p>
             </div>
@@ -3038,14 +3400,13 @@ SERVICES SECTION
       >
         <div class="pslider__track" id="pTrack"></div>
       </div>
+      <p id="pOpenHelp" hidden>Press Enter to view this project.</p>
       <div class="pslider__nav">
         <div class="pslider__status">
           <span class="pslider__count" id="pCount" aria-live="polite"
             >01 / 06</span
           >
-          <p class="pslider__hint">
-            Drag, swipe, use the arrows or pick a side card.
-          </p>
+          <p class="pslider__hint" id="pHint"></p>
         </div>
         <div class="pnav">
           <button type="button" id="pPrev" aria-label="Previous project">
@@ -3235,7 +3596,11 @@ PROJECT DETAIL
             { name: "ASP.NET", icon: "dotnetcore/dotnetcore-original" },
             { name: "Kotlin", icon: "kotlin/kotlin-original" },
             { name: "Python", icon: "python/python-original" },
-            { name: "Flutter", icon: "flutter/flutter-original" },
+            { name: "React", icon: "react/react-original" },
+            { name: "TypeScript", icon: "typescript/typescript-original" },
+            { name: "Tailwind CSS", icon: "tailwindcss/tailwindcss-original" },
+            { name: "Three.js", icon: "threejs/threejs-original" },
+            { name: "GSAP" },
           ],
         },
         {
@@ -3244,7 +3609,12 @@ PROJECT DETAIL
             { name: "Git", icon: "git/git-original" },
             { name: "GitHub", icon: "github/github-original" },
             { name: "VS Code", icon: "vscode/vscode-original" },
+            { name: "Visual Studio", icon: "visualstudio/visualstudio-original" },
+            { name: "Android Studio", icon: "androidstudio/androidstudio-original" },
+            { name: "WordPress", icon: "wordpress/wordpress-original" },
+            { name: "Figma", icon: "figma/figma-original" },
             { name: "XAMPP" },
+            { name: "Claude Code" },
           ],
         },
       ];
@@ -3477,7 +3847,7 @@ PROJECTS SLIDER SCRIPT
         ];
 
         /* Cover photos: stock images that set the scene for each project.
-           The real screenshots only open in the gallery. */
+           The real screenshots only open in the project details. */
         const COVERS = [
           {
             id: "1576091160550-2173dba999ef",
@@ -3584,7 +3954,11 @@ PROJECTS SLIDER SCRIPT
         let lastTrigger = null;
 
         const pad = (n) => String(n).padStart(2, "0");
-        const plural = (n) => `${n} screenshot${n > 1 ? "s" : ""}`;
+        const openHint = window.matchMedia("(pointer: coarse)").matches
+          ? "Double-tap to view"
+          : "Double-click to view";
+        document.getElementById("pHint").textContent =
+          `Drag or use the arrows to browse. ${openHint} a project.`;
 
         const poly = (slot, side) => {
           if (!slot.cut) return "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
@@ -3596,10 +3970,10 @@ PROJECTS SLIDER SCRIPT
 
         const cardHTML = (p, i) => `
           <article class="pcard pcard--${p.tone}" data-i="${i}" tabindex="0"
-            aria-roledescription="slide" aria-label="${p.title}, ${i + 1} of ${N}">
+            aria-roledescription="slide" aria-label="${p.title}, ${i + 1} of ${N}" aria-describedby="pOpenHelp">
             <div class="pcard__face">
               <div class="pv-chrome" aria-hidden="true"><i></i><i></i><i></i><b>${p.label}</b></div>
-              <div class="pv-cover pv-cover--type" aria-hidden="true"><img class="pv-cover__img" src="${coverSrc(i)}" alt="" loading="lazy" draggable="false" /><span class="pv-cover__n">${pad(i + 1)}</span><span class="pv-cover__stack">${p.tags.slice(0, 3).join(" / ")}</span></div>
+              <div class="pv-cover pv-cover--type" aria-hidden="true"><img class="pv-cover__img" src="${coverSrc(i)}" alt="" loading="lazy" draggable="false" /><span class="pv-cover__open">${openHint}</span><span class="pv-cover__n">${pad(i + 1)}</span><span class="pv-cover__stack">${p.tags.slice(0, 3).join(" / ")}</span></div>
               <div class="pv-rows" aria-hidden="true">${p.features.map((f) => `<div class="pv-row">${f}</div>`).join("")}</div>
               <div class="pv-head">
                 <div class="pv-meta"><span class="pv-index">${pad(i + 1)}</span><span class="pv-cat">${p.cat}</span></div>
@@ -3609,7 +3983,6 @@ PROJECTS SLIDER SCRIPT
                 <p class="pv-desc">${p.desc}</p>
                 <ul class="pv-tags">${p.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
                 <div class="pv-links">
-                  <button type="button" class="pv-link" data-shots="${i}">${plural(p.images.length)}</button>
                   ${p.live ? `<a class="pv-link pv-link--solid" href="${p.live}" target="_blank" rel="noopener noreferrer">Live demo &#8599;</a>` : ""}
                   ${p.repo ? `<a class="pv-link pv-link--icon" href="${p.repo}" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub" title="Source code on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>` : ""}
                 </div>
@@ -3709,7 +4082,7 @@ PROJECTS SLIDER SCRIPT
           }
         };
 
-        /* Gallery dialog: screenshots only appear here, on request */
+        /* Project details: opened by double-clicking a card */
         const show = (p, n) => {
           mainImg.src = IMG + p.images[n];
           mainImg.alt = `${p.title}, screenshot ${n + 1} of ${p.images.length}`;
@@ -3718,9 +4091,9 @@ PROJECTS SLIDER SCRIPT
             .forEach((b, j) => b.setAttribute("aria-current", j === n));
         };
 
-        const open = (i, trigger) => {
+        const open = (i) => {
           const p = projects[i];
-          lastTrigger = trigger;
+          lastTrigger = cards[i];
           detail.querySelector(".pd-cat").textContent = p.cat;
           detail.querySelector(".pd-title").textContent = p.title;
           detail.querySelector(".pd-desc").textContent = p.desc;
@@ -3788,28 +4161,55 @@ PROJECTS SLIDER SCRIPT
             steps = n;
           }
         });
-        window.addEventListener("pointerup", () => {
+        const endDrag = () => {
           pressing = false;
           box.classList.remove("is-dragging");
           setTimeout(() => (moved = false), 0);
-        });
-        track.addEventListener("click", (e) => {
-          const shots = e.target.closest("[data-shots]");
-          if (shots) return open(+shots.dataset.shots, shots);
+        };
+        window.addEventListener("pointerup", endDrag);
+        window.addEventListener("pointercancel", endDrag);
+        /* One click only brings a side card to the centre; a second opens the
+           card that was clicked first, because that card has moved by then.
+           e.detail follows the system's double-click speed; the timer covers
+           touch browsers that always report 1. */
+        const DOUBLE_TAP_MS = 400;
+        let lastClick = null;
+        box.addEventListener("click", (e) => {
+          if (moved || e.target.closest("a")) {
+            lastClick = null;
+            return;
+          }
+          const again =
+            lastClick &&
+            (e.detail > 1 ||
+              (e.timeStamp - lastClick.time < DOUBLE_TAP_MS &&
+                Math.hypot(e.clientX - lastClick.x, e.clientY - lastClick.y) <
+                  window.innerWidth * 0.08));
+          if (again) {
+            open(lastClick.i);
+            lastClick = null;
+            return;
+          }
           const card = e.target.closest(".pcard");
-          if (card && !moved && !card.classList.contains("is-active"))
-            bringToCentre(+card.dataset.i);
+          if (!card) {
+            lastClick = null;
+            return;
+          }
+          const i = +card.dataset.i;
+          lastClick = { i, time: e.timeStamp, x: e.clientX, y: e.clientY };
+          bringToCentre(i);
         });
         track.addEventListener("keydown", (e) => {
           const card = e.target.closest(".pcard");
           if (
             card &&
             e.target === card &&
-            (e.key === "Enter" || e.key === " ") &&
-            !card.classList.contains("is-active")
+            (e.key === "Enter" || e.key === " ")
           ) {
             e.preventDefault();
-            bringToCentre(+card.dataset.i);
+            const i = +card.dataset.i;
+            bringToCentre(i);
+            open(i);
           }
         });
         document
@@ -3939,7 +4339,9 @@ DEV BACKGROUND SCRIPT
           frame = requestAnimationFrame(loop);
         };
         const start = () => {
-          if (!reduced && !frame) frame = requestAnimationFrame(loop);
+          /* nothing to draw while CSS keeps the canvas hidden */
+          const shown = canvas.getClientRects().length > 0;
+          if (shown && !reduced && !frame) frame = requestAnimationFrame(loop);
         };
         const stop = () => {
           cancelAnimationFrame(frame);
@@ -5063,7 +5465,7 @@ GHOST CURSOR INIT
 ======================= -->
     <script>
       /* Ghost cursor: skipped on touch (coarse pointer) devices. The native cursor is hidden only while the effect runs. */
-      (() => {
+      const startGhostCursor = () => {
         const root = document.documentElement;
         if (
           !window.GhostCursor ||
@@ -5120,7 +5522,9 @@ GHOST CURSOR INIT
           .addEventListener("webglcontextlost", () =>
             root.classList.remove("ghost-active"),
           );
-      })();
+      };
+      /* Compiling its shaders costs frames, so it waits for the hero intro */
+      window.siteReady.then(() => setTimeout(startGhostCursor, 2500));
     </script>
     <!-- =======================
 GSAP SITE ANIMATIONS
@@ -5197,7 +5601,14 @@ GSAP SITE ANIMATIONS
                   );
 
             /* Hero intro timeline: absolute start times keep the whole sequence near 2.5s */
-            const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
+            const intro = gsap.timeline({
+              paused: true,
+              defaults: { ease: "power4.out" },
+            });
+            /* Already on screen (very slow load, or a resize): don't replay it */
+            if (document.documentElement.classList.contains("is-loading"))
+              window.siteReady.then(() => intro.play());
+            else window.siteReady.then(() => intro.progress(1));
             intro
               .from(
                 ".hero-top > *",
@@ -5205,7 +5616,7 @@ GSAP SITE ANIMATIONS
                 0,
               )
               .from(
-                ".hero-section .line-inner",
+                ".hero-title .line-inner",
                 {
                   y: full ? maskY : "0vw",
                   opacity: full ? 1 : 0,
