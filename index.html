@@ -1715,6 +1715,12 @@
         font-size: calc(var(--u) * 1.05);
       }
 
+      .pv-link--watch {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--u) * 0.6);
+      }
+
       .pv-link--solid:hover {
         border-color: var(--pv-ink);
       }
@@ -1847,6 +1853,20 @@
         background: rgba(255, 255, 255, 0.04);
       }
 
+      .pd-main[hidden] {
+        display: none;
+      }
+
+      .pd-video {
+        height: 27vw; /* 16:9 at the slot's 48vw width */
+        background: var(--ink-deep);
+      }
+
+      .pd-video:focus-visible {
+        outline: calc(var(--u) * 0.2) solid var(--accent-soft);
+        outline-offset: calc(var(--u) * 0.3);
+      }
+
       .pd-thumbs {
         display: flex;
         flex-wrap: wrap;
@@ -1870,6 +1890,20 @@
       .pd-thumbs button:hover {
         border-color: var(--accent-soft);
         opacity: 1;
+      }
+
+      .pd-thumb--video {
+        position: relative;
+      }
+
+      .pd-thumb--video i {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(19, 25, 21, 0.45);
+        color: var(--surface);
+        font-size: calc(var(--u) * 1.3);
       }
 
       .pd-thumbs img {
@@ -2288,6 +2322,19 @@
         cursor: none;
       }
 
+      /* The trail would paint over a playing video: use the normal pointer in project details */
+      :root:has(.pdetail:not([hidden])) .ghost-cursor {
+        visibility: hidden;
+      }
+
+      :root:has(.pdetail:not([hidden])) {
+        cursor: auto;
+      }
+
+      :root:has(.pdetail:not([hidden])) body {
+        cursor: auto;
+      }
+
       /* ================================
          TABLET / MOBILE LAYOUT
          (only layout changes; sizes still come from --u in vw)
@@ -2377,7 +2424,7 @@
           flex-direction: column;
           justify-content: flex-start;
           gap: 5vw;
-          padding-top: 14vw;
+          padding-top: 23vw; /* clears the close button */
           overflow-y: auto;
         }
 
@@ -2387,6 +2434,14 @@
 
         .pd-main {
           height: 60vw;
+        }
+
+        .pd-video {
+          height: 47.25vw;
+        }
+
+        .pd-thumb--video i {
+          font-size: calc(var(--u) * 1.6);
         }
 
         .pd-thumbs button {
@@ -3543,8 +3598,9 @@ PROJECT DETAIL
         &times;
       </button>
       <figure class="pdetail__slot">
+        <video class="pd-main pd-video" controls playsinline preload="none" hidden></video>
         <img class="pd-main" src="" alt="" />
-        <div class="pd-thumbs" role="group" aria-label="Screenshots"></div>
+        <div class="pd-thumbs" role="group" aria-label="Video and screenshots"></div>
       </figure>
       <div class="pdetail__info">
         <span class="pd-cat"></span>
@@ -3689,6 +3745,7 @@ PROJECTS SLIDER SCRIPT
          in --u units, so the wall scales with the rest of the page. */
       (() => {
         const IMG = "assets/projects/";
+        const VID = "assets/videos/";
         const projects = [
           {
             short: "Site Doctor",
@@ -3700,6 +3757,7 @@ PROJECTS SLIDER SCRIPT
             desc: "A free website check-up for Malaysian small businesses, built as a lead magnet for my studio. Paste an address and a Python server runs 17 checks, scores the site on a red, yellow or green warning sign and turns every problem into a plain-English to-do list rewritten by Google Gemini, with guardrails so the AI can't invent anything. Help requests and usage stats land in a Google Sheet, and the whole thing runs free on Render.",
             tags: ["Python", "JavaScript", "Gemini API", "Google Apps Script", "Render"],
             images: ["site-doctor-desktop.png", "site-doctor-mobile.png"],
+            video: "site-doctor",
             live: "https://site-doctor-aouh.onrender.com/",
             repo: "https://github.com/adreann/site-doctor",
           },
@@ -3713,6 +3771,7 @@ PROJECTS SLIDER SCRIPT
             desc: "The website for my own web design studio, which builds custom websites for Malaysian small businesses. The homepage is one real-time 3D scene: scrolling moves the camera from the studio's rooftop sign down to a modelled shop, then the sun sets, the shutter closes and its website keeps taking messages. Six pages, a WhatsApp enquiry form and still images for visitors who prefer less motion.",
             tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Three.js", "GSAP"],
             images: ["adim-studio-desktop.jpg", "adim-studio-evening.jpg", "adim-studio-projects.jpg", "adim-studio-mobile.jpg"],
+            video: "adim-studio",
             live: "https://adreann.github.io/adim-studio-website/",
             repo: "https://github.com/adreann/adim-studio-website",
           },
@@ -3726,6 +3785,7 @@ PROJECTS SLIDER SCRIPT
             desc: "A premium landing page for a concept coffee roaster, designed in Figma and built by hand: a cinematic hero whose letters ripple on hover, a drink slider you can drag, swipe or click without it ever falling out of sync, and GSAP ScrollTrigger reveals on every section. Fully responsive, with gentle fallbacks for reduced motion.",
             tags: ["Figma", "HTML", "CSS", "JavaScript", "GSAP", "ScrollTrigger"],
             images: ["onzcoffee-desktop.png", "onzcoffee-mobile.png"],
+            video: "onzcoffee",
             live: "https://adreann.github.io/onzcoffee/",
             repo: "https://github.com/adreann/onzcoffee",
           },
@@ -3739,6 +3799,7 @@ PROJECTS SLIDER SCRIPT
             desc: "A private, local-first money tracker: log spending and savings, plan monthly budget envelopes, follow debts with overdue alerts and compare months, all saved in the browser with no account. Scroll and text animations built with GSAP.",
             tags: ["HTML", "CSS", "JavaScript", "GSAP", "ScrollTrigger"],
             images: ["finance-dashboard.png", "finance-home.png", "finance-debts.png", "finance-budgets.png", "finance-dark.png"],
+            video: "finance-tracker",
             live: "https://adreann.github.io/finance-tracker/",
             repo: "https://github.com/adreann/finance-tracker",
           },
@@ -3752,6 +3813,7 @@ PROJECTS SLIDER SCRIPT
             desc: "An interactive 3D solar system inside a spiral galaxy: a textured sun, eight planets and the Moon on their own orbits, Saturn's rings and 60,000 galaxy particles. Drag to fly around, zoom in and hover a planet to see its name.",
             tags: ["Three.js", "WebGL", "JavaScript", "HTML", "CSS"],
             images: ["galaxy-desktop.png", "galaxy-mobile.png"],
+            video: "space-galaxy",
             live: "https://adreann.github.io/space-galaxy/",
             repo: "https://github.com/adreann/space-galaxy",
           },
@@ -3765,6 +3827,7 @@ PROJECTS SLIDER SCRIPT
             desc: "A browser aim trainer for a quick warm-up before you queue: six drills, graded results, progress stats and a crosshair editor, all saved in the browser with no install or account.",
             tags: ["HTML", "CSS", "JavaScript", "Canvas", "Web Audio"],
             images: ["aim-training.png"],
+            video: "free-aim-training",
             live: "https://adreann.github.io/free-aim-training/",
             repo: "https://github.com/adreann/free-aim-training",
           },
@@ -3778,6 +3841,7 @@ PROJECTS SLIDER SCRIPT
             desc: "My first portfolio site: an animated starfield landing page that opens into my projects, skills and certifications, in a dark space theme.",
             tags: ["HTML", "CSS", "JavaScript", "jQuery", "Canvas"],
             images: ["old-portfolio.png", "old-portfolio-2.png"],
+            video: "old-portfolio",
             live: "https://adreann.github.io/My-Old-Portfolio-Design/",
             repo: "https://github.com/adreann/My-Old-Portfolio-Design",
           },
@@ -3939,7 +4003,8 @@ PROJECTS SLIDER SCRIPT
         const track = document.getElementById("pTrack");
         const count = document.getElementById("pCount");
         const detail = document.getElementById("pDetail");
-        const mainImg = detail.querySelector(".pd-main");
+        const mainImg = detail.querySelector("img.pd-main");
+        const mainVideo = detail.querySelector(".pd-video");
         const thumbs = detail.querySelector(".pd-thumbs");
         const root = document.documentElement;
         const narrowMq = window.matchMedia("(max-width: 768px)");
@@ -3984,6 +4049,7 @@ PROJECTS SLIDER SCRIPT
                 <ul class="pv-tags">${p.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
                 <div class="pv-links">
                   ${p.live ? `<a class="pv-link pv-link--solid" href="${p.live}" target="_blank" rel="noopener noreferrer">Live demo &#8599;</a>` : ""}
+                  ${p.video ? `<button type="button" class="pv-link pv-link--watch" aria-label="Watch the ${p.title} video"><i class="fas fa-play" aria-hidden="true"></i>Watch</button>` : ""}
                   ${p.repo ? `<a class="pv-link pv-link--icon" href="${p.repo}" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub" title="Source code on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>` : ""}
                 </div>
               </div>
@@ -4082,16 +4148,40 @@ PROJECTS SLIDER SCRIPT
           }
         };
 
-        /* Project details: opened by double-clicking a card */
+        /* Project details: opened by double-clicking a card or its Watch button.
+           media lists what the viewer can show: the video first, then screenshots. */
+        const mediaOf = (p) => [
+          ...(p.video ? [{ video: VID + p.video }] : []),
+          ...p.images.map((src) => ({ image: IMG + src })),
+        ];
+
         const show = (p, n) => {
-          mainImg.src = IMG + p.images[n];
-          mainImg.alt = `${p.title}, screenshot ${n + 1} of ${p.images.length}`;
+          const media = mediaOf(p);
+          const { video, image } = media[n];
+          mainVideo.pause();
+          mainVideo.hidden = !video;
+          mainImg.hidden = !image;
+          if (image) {
+            mainImg.src = image;
+            mainImg.alt = `${p.title}, screenshot ${n + 1 - (media.length - p.images.length)} of ${p.images.length}`;
+          } else {
+            const src = `${video}${narrowMq.matches ? "-720" : ""}.mp4`;
+            if (mainVideo.getAttribute("src") !== src) {
+              mainVideo.poster = `${video}.jpg`;
+              mainVideo.src = src;
+              mainVideo.setAttribute("aria-label", `${p.title} video walkthrough`);
+            }
+            /* A video that can't load gives way to the first screenshot */
+            mainVideo.onerror = () => show(p, 1);
+          }
           thumbs
             .querySelectorAll("button")
             .forEach((b, j) => b.setAttribute("aria-current", j === n));
         };
 
-        const open = (i) => {
+        const playVideo = () => mainVideo.play().catch(() => {}); /* blocked: the controls still work */
+
+        const open = (i, play = false) => {
           const p = projects[i];
           lastTrigger = cards[i];
           detail.querySelector(".pd-cat").textContent = p.cat;
@@ -4107,17 +4197,24 @@ PROJECTS SLIDER SCRIPT
             live.target = "_blank";
             live.rel = "noopener noreferrer";
           }
-          thumbs.hidden = p.images.length < 2;
-          thumbs.innerHTML = p.images
-            .map(
-              (src, j) =>
-                `<button type="button" aria-label="Screenshot ${j + 1}"><img src="${IMG}${src}" alt="" /></button>`,
+          const media = mediaOf(p);
+          const shots = media.length - p.images.length;
+          thumbs.hidden = media.length < 2;
+          thumbs.innerHTML = media
+            .map(({ video, image }, j) =>
+              video
+                ? `<button type="button" class="pd-thumb--video" aria-label="Play video"><img src="${video}.jpg" alt="" /><i class="fas fa-play" aria-hidden="true"></i></button>`
+                : `<button type="button" aria-label="Screenshot ${j + 1 - shots}"><img src="${image}" alt="" /></button>`,
             )
             .join("");
-          thumbs
-            .querySelectorAll("button")
-            .forEach((b, j) => b.addEventListener("click", () => show(p, j)));
+          thumbs.querySelectorAll("button").forEach((b, j) =>
+            b.addEventListener("click", () => {
+              show(p, j);
+              if (media[j].video) playVideo();
+            }),
+          );
           show(p, 0);
+          if (play) playVideo();
           detail.hidden = false;
           root.classList.add("is-locked");
           if (window.gsap)
@@ -4127,6 +4224,7 @@ PROJECTS SLIDER SCRIPT
 
         const close = () => {
           if (detail.hidden) return;
+          mainVideo.pause();
           detail.hidden = true;
           root.classList.remove("is-locked");
           if (lastTrigger) lastTrigger.focus({ preventScroll: true });
@@ -4175,7 +4273,9 @@ PROJECTS SLIDER SCRIPT
         const DOUBLE_TAP_MS = 400;
         let lastClick = null;
         box.addEventListener("click", (e) => {
-          if (moved || e.target.closest("a")) {
+          const watch = !moved && e.target.closest(".pv-link--watch");
+          if (watch) open(+watch.closest(".pcard").dataset.i, true);
+          if (moved || e.target.closest("a, button")) {
             lastClick = null;
             return;
           }
